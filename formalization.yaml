@@ -1,0 +1,294 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "SafeFFICert: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and sail-x86 Win64/SysV ABI Certifier"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all four core law families
+    (SF1-SF4, 33 audited headline theorems in lean/Challenge.lean, 78 total audited positive
+    theorems across 6 proof modules): natural C-ABI alignUp bounds/divisibility/monotonicity,
+    exact field-level layoutStruct bijection across C/Rust/Python, Bool niche validity, 64-bit
+    unsigned pointer-arithmetic no-wrap equivalence, disjoint mutable slice non-aliasing, and
+    BUG1a/BUG1b refutations (SF1); BitVec 32/64 SignExt/ZeroExt abstract-value R2C2 LLVM-IR
+    refinement under nsw/nuw/shift/sdiv guards, transitive behavioral refinement composition, and
+    BUG2a/BUG2b counterexamples (SF2); view-typed partial borrow bitmask aliasing safety, callee
+    view containment Access(body) <= V_decl against disjoint sibling borrows, transitive lifetime
+    outlives, and BUG3a/BUG3b refutations (SF3); sail-x86 straight-line ALU + RFLAGS.{CF,ZF,SF,OF}
+    semantics, branchless min/max/select equivalence, Win64 vs. SysV AMD64 callee-saved register
+    preservation, 16-byte stack alignment invariance, and BUG4a/BUG4b/stack refutations (SF4).
+    Paired with 10 failing negative controls (lean/neg/neg_01..neg_10.lean) and executable
+    golden-vector emission (EmitGoldenVectors.lean).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.PL"
+    - "cs.LO"
+    - "cs.CR"
+  msc2020:
+    - "68N15"
+    - "68Q60"
+    - "68V15"
+
+sources:
+  - title: "SafeFFICert: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and sail-x86 Win64/SysV ABI Certifier"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/safefficert-frontier"
+    type: "software"
+    location: "SafeFFICert v1.0.0 Formal Specification (Laws SF1-SF4, Refutations BUG1a-BUG4b)"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json verification convention; mathematically independent FFI contract,
+      R2C2 refinement, partial-borrow, and x86-64 ABI formalization in Pure-Init Lean 4.37.0.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 10/10 failing negative controls, pure QF_LIA/QF_BV Z3 proofs, and 3-way semantic-fidelity parity"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all 78 Lean 4.37.0 theorems,
+    10/10 failing negative controls, Z3 proofs, and 3-way golden vector parity checks were
+    independently machine-checked. Independent research by Jordan D. Endres; not affiliated with,
+    endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet
+    Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 10 positive Pure-Init Lean 4.37.0 files (6 core SF1-SF4 proof modules in
+    lean/SafeFFICert/, SafeFFICert.lean umbrella, Challenge.lean, VerifyAxioms.lean, and
+    EmitGoldenVectors.lean; 78 audited positive theorems total, 0 sorry, 0 Mathlib, 0 native_decide,
+    0 bv_decide, 0 grind, 0 Classical.choice across the constructive SF1/layout/refinement/lifetime
+    core) and 10 failing negative controls (lean/neg/neg_01..neg_10.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean"
+  main_results:
+    - declaration: "SafeFFICert.alignUp_ge"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.alignUp_lt"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.alignUp_dvd"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.alignUp_mono"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.layoutStruct_align_dvd_size"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf1_layout_bijection"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf1_bool_niche_iff"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf1_slice64_nowrap_iff_bv"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf1_slice64_disjoint_no_shared_addr"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf1_wrapper_contract_sound"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug1a_packed_vs_natural_refutation"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug1b_invalid_bool_niche_refutation"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug1b_overlapping_mut_slices_refutation"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug1b_u64_wraparound_refutation"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf2_sext_eq_zext_iff_msb_false"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf2_guarded_add_nsw_sound"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf2_guarded_uadd_nuw_sound"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf2_guarded_sdiv_no_ub"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf2_behRefines_trans"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug2a_signed_unsigned_cast_refutation"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug2b_unguarded_nsw_overflow_refutation"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf3_mut_disjoint_no_shared_field"
+      file: "lean/SafeFFICert/PartialBorrows.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf3_callee_view_containment_sound"
+      file: "lean/SafeFFICert/PartialBorrows.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf3_lifetime_outlives_trans"
+      file: "lean/SafeFFICert/PartialBorrows.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug3a_overlapping_mut_borrow_refutation"
+      file: "lean/SafeFFICert/PartialBorrows.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug3b_view_escape_sibling_collision_refutation"
+      file: "lean/SafeFFICert/PartialBorrows.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf4_branchless_umin_equiv"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf4_branchless_umax_equiv"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf4_win64_safe_implies_sysv_safe"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf4_abi_safe_preserves_callee_saved"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.sf4_stack_align16_sub_add"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug4a_add_vs_inc_cf_refutation"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SafeFFICert.bug4b_sysv_on_win64_rsi_rdi_clobber_refutation"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 78 audited theorems across the 6 Pure-Init Lean 4.37.0 modules use zero Mathlib, zero
+    sorryAx, zero native_decide, zero bv_decide, and zero grind. The constructive SF1/layout/niche/
+    slice/refinement-chain/lifetime core uses zero Classical.choice (strictly <= {propext});
+    BitVec bitwise operations in Lean 4.37.0 Init (SF3/SF4) and Int/BitVec omega arithmetic in
+    SF2 depend on {propext, Classical.choice, Quot.sound}. Separated QF_LIA/QF_BV Z3 proofs,
+    C++20/AVX-512 batch verification, Channel-1 read-only Constellation/KeyMend audits, and
+    Cohort C adversarial red-team checks are separately SHA-256 pinned and not claimed as Lean
+    theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (-D warningAsError=true
+    -D warn.sorry=true -D linter.unusedSimpArgs=true -D linter.unusedVariables=true),
+    Challenge.lean #guard_msgs exact axiom pinning (33 headline theorems), full 78-theorem
+    VerifyAxioms.lean audit, 10/10 failing lean/neg/ controls, pure QF_LIA/QF_BV Z3 proofs,
+    3-way golden parity, and independent regression verification.
+
+alignment:
+  namespace: "SafeFFICert"
+  statements:
+    - source: "Law SF1 (C-ABI Layout Bijection, Bool Niche, 64-bit No-Wrap Disjoint Slices & BUG1a/BUG1b)"
+      lean: "SafeFFICert.{alignUp_ge,alignUp_lt,alignUp_dvd,alignUp_mono,layoutStruct_align_dvd_size,sf1_layout_bijection,sf1_bool_niche_iff,sf1_slice64_nowrap_iff_bv,sf1_slice64_disjoint_no_shared_addr,sf1_wrapper_contract_sound,bug1a_packed_vs_natural_refutation,bug1b_invalid_bool_niche_refutation,bug1b_overlapping_mut_slices_refutation,bug1b_u64_wraparound_refutation}"
+      file: "lean/SafeFFICert/WrapperSoundness.lean"
+      status: "Proved"
+    - source: "Law SF2 (Pure-BitVec R2C2 LLVM-IR Refinement, Transitive Composition & BUG2a/BUG2b)"
+      lean: "SafeFFICert.{sf2_sext_eq_zext_iff_msb_false,sf2_guarded_add_nsw_sound,sf2_guarded_uadd_nuw_sound,sf2_guarded_sdiv_no_ub,sf2_behRefines_trans,bug2a_signed_unsigned_cast_refutation,bug2b_unguarded_nsw_overflow_refutation}"
+      file: "lean/SafeFFICert/R2C2Refinement.lean"
+      status: "Proved"
+    - source: "Law SF3 (View-Typed Partial Borrows, Callee View Containment, Lifetime Outlives & BUG3a/BUG3b)"
+      lean: "SafeFFICert.{sf3_mut_disjoint_no_shared_field,sf3_callee_view_containment_sound,sf3_lifetime_outlives_trans,bug3a_overlapping_mut_borrow_refutation,bug3b_view_escape_sibling_collision_refutation}"
+      file: "lean/SafeFFICert/PartialBorrows.lean"
+      status: "Proved"
+    - source: "Law SF4 (sail-x86 Straight-Line Branchless Equivalence, Win64/SysV Callee-Saved ABI, 16 B Stack Alignment & BUG4a/BUG4b)"
+      lean: "SafeFFICert.{sf4_branchless_umin_equiv,sf4_branchless_umax_equiv,sf4_win64_safe_implies_sysv_safe,sf4_abi_safe_preserves_callee_saved,sf4_stack_align16_sub_add,bug4a_add_vs_inc_cf_refutation,bug4b_sysv_on_win64_rsi_rdi_clobber_refutation}"
+      file: "lean/SafeFFICert/SailX86ABI.lean"
+      status: "Proved"

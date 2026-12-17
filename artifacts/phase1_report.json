@@ -1,0 +1,1295 @@
+{
+  "schema_version": "safefficert-phase1-v1",
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Windows-11-10.0.29716-SP0",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "gpu_bytes": 0,
+    "avx512f_active": true
+  },
+  "z3_symbolic_verification": {
+    "schema_version": "safefficert-z3-v1",
+    "z3_version": "5.5.0",
+    "total_checks": 24,
+    "passed_checks": 24,
+    "bv2int_used": false,
+    "unknown_count": 0,
+    "total_elapsed_ms": 342.06,
+    "checks": [
+      {
+        "name": "SF1a_alignUp_anti_vacuity",
+        "logic": "QF_LIA",
+        "kind": "anti_vacuity_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 8.526,
+        "witness": {
+          "o1": 0,
+          "o2": 0,
+          "au1": 0,
+          "au2": 0
+        }
+      },
+      {
+        "name": "SF1a_alignUp_soundness",
+        "logic": "QF_LIA",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 1.924,
+        "witness": {}
+      },
+      {
+        "name": "SF1a_constellation_layouts_anti_vacuity",
+        "logic": "QF_LIA",
+        "kind": "anti_vacuity_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 1.804,
+        "witness": {
+          "vista_sz": 40,
+          "dg_taint_off": 24,
+          "dg_sz": 32
+        }
+      },
+      {
+        "name": "SF1a_constellation_layouts_exact",
+        "logic": "QF_LIA",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 1.292,
+        "witness": {}
+      },
+      {
+        "name": "BUG1a_packed_vs_natural_witness",
+        "logic": "QF_LIA",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 1.405,
+        "witness": {
+          "nat_val_off": 8,
+          "nat_sz": 16,
+          "packed_val_off": 1,
+          "packed_sz": 9
+        }
+      },
+      {
+        "name": "SF1b_slice_niche_anti_vacuity",
+        "logic": "QF_BV",
+        "kind": "anti_vacuity_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 12.075,
+        "witness": {
+          "p1": 17179869184,
+          "n1": 1,
+          "p2": 18446744039349813215,
+          "n2": 16480,
+          "raw_bool": 1
+        }
+      },
+      {
+        "name": "SF1b_slice_disjoint_soundness",
+        "logic": "QF_BV",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 235.816,
+        "witness": {}
+      },
+      {
+        "name": "BUG1b_niche_and_overlap_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 1.468,
+        "witness": {
+          "b_bad": 64,
+          "s1_b": 4096,
+          "s2_b": 4104,
+          "hit": 4104
+        }
+      },
+      {
+        "name": "BUG1b_u64_wraparound_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 0.895,
+        "witness": {
+          "wp": 18446744073709551608,
+          "wn": 16,
+          "wrapped_end": 8
+        }
+      },
+      {
+        "name": "SF2_r2c2_nsw_anti_vacuity",
+        "logic": "QF_BV",
+        "kind": "anti_vacuity_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 7.599,
+        "witness": {
+          "a32": 4294967295,
+          "b32": 1
+        }
+      },
+      {
+        "name": "SF2_r2c2_nsw_add_soundness",
+        "logic": "QF_BV",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 6.301,
+        "witness": {}
+      },
+      {
+        "name": "SF2_r2c2_nsw_sub_soundness",
+        "logic": "QF_BV",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 10.632,
+        "witness": {}
+      },
+      {
+        "name": "SF2_r2c2_nuw_uadd_soundness",
+        "logic": "QF_BV",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 4.099,
+        "witness": {}
+      },
+      {
+        "name": "BUG2a_sign_unsigned_flip_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 0.815,
+        "witness": {
+          "x32": 2147483648,
+          "sext": 18446744071562067968,
+          "zext": 2147483648
+        }
+      },
+      {
+        "name": "BUG2b_unguarded_nsw_overflow_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 4.937,
+        "witness": {
+          "oa": 2147483647,
+          "ob": 1073741824
+        }
+      },
+      {
+        "name": "SF3_partial_borrow_anti_vacuity",
+        "logic": "QF_BV",
+        "kind": "anti_vacuity_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 2.513,
+        "witness": {
+          "v_decl": 1,
+          "v_sib": 9223372036854775808,
+          "access": 1,
+          "m1_mut": true
+        }
+      },
+      {
+        "name": "SF3_view_containment_soundness",
+        "logic": "QF_BV",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 2.86,
+        "witness": {}
+      },
+      {
+        "name": "BUG3a_overlapping_mut_borrow_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 0.536,
+        "witness": {
+          "bv1": 3,
+          "bv2": 6,
+          "overlap": 2
+        }
+      },
+      {
+        "name": "BUG3b_view_escape_collision_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 0.502,
+        "witness": {
+          "decl_v": 32768,
+          "sib_v": 32767,
+          "esc_acc": 65535
+        }
+      },
+      {
+        "name": "SF4_x86_abi_anti_vacuity",
+        "logic": "QF_BV",
+        "kind": "anti_vacuity_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 1.036,
+        "witness": {
+          "rax": 18446744073709551615,
+          "rcx": 0,
+          "clobber": 3847,
+          "rsp": 0
+        }
+      },
+      {
+        "name": "SF4_branchless_umin_umax_soundness",
+        "logic": "QF_BV",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 18.463,
+        "witness": {}
+      },
+      {
+        "name": "SF4_win64_implies_sysv_and_stack16_soundness",
+        "logic": "QF_BV",
+        "kind": "soundness_unsat",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "elapsed_ms": 1.583,
+        "witness": {}
+      },
+      {
+        "name": "BUG4a_add_vs_inc_cf_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 2.135,
+        "witness": {
+          "rx": 0,
+          "cf_in": true,
+          "cf_after_add1": false
+        }
+      },
+      {
+        "name": "BUG4b_sysv_on_win64_clobber_witness",
+        "logic": "QF_BV",
+        "kind": "bug_witness_sat",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "elapsed_ms": 1.053,
+        "witness": {
+          "clob_bug": 192
+        }
+      }
+    ]
+  },
+  "cohort_a": {
+    "golden_three_way_parity": {
+      "passed": true,
+      "sha256_expected": "d54f003ec77d2aef096e5c8c50be77eb42b2514bfb235478e0cd571401dc6a11",
+      "sha256_python": "d54f003ec77d2aef096e5c8c50be77eb42b2514bfb235478e0cd571401dc6a11",
+      "sha256_cpp": "d54f003ec77d2aef096e5c8c50be77eb42b2514bfb235478e0cd571401dc6a11",
+      "total_vectors": 35,
+      "mismatches": [],
+      "section_counts": {
+        "sf1_layouts": 6,
+        "sf1_niches": 5,
+        "sf1_slices": 5,
+        "sf2_r2c2": 6,
+        "sf3_borrows": 6,
+        "sf4_x86": 7
+      }
+    },
+    "structured_suites_total": 24,
+    "structured_suites_matched": 24,
+    "valid_passed": 13,
+    "valid_total": 13,
+    "bug_caught": 11,
+    "bug_total": 11,
+    "bug_recall": 1.0,
+    "false_accepts": 0,
+    "cases": [
+      {
+        "id": "SF1-01_vista_40b_natural",
+        "category": "SF1",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF1-02_dg_atom_32b_niche_slice",
+        "category": "SF1",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF1-03_signature_exact_parity",
+        "category": "SF1",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF1-04_bug1a_packed_vs_natural",
+        "category": "SF1",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "LayoutMismatchError: Field[1] (val/val) offset mismatch: C=1 vs target=8; Field[1] (val/val) align mismatch: C=1 vs target=8; Total sizeof mismatch: C=9 vs target=16; Total alignof mismatch: C=1 vs target=8"
+      },
+      {
+        "id": "SF1-05_bug1b_bool_niche_64",
+        "category": "SF1",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "NicheViolationError: Raw value 64 violates niche domain for ABI type bool"
+      },
+      {
+        "id": "SF1-06_bug1b_overlap_slice",
+        "category": "SF1",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "SliceAliasingError: Overlapping mutable slices [0x1000, 0x1010) and [0x1008, 0x1018) collide at 0x1008"
+      },
+      {
+        "id": "SF2-01_guarded_add_nsw",
+        "category": "SF2",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF2-02_guarded_sub_nsw",
+        "category": "SF2",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF2-03_guarded_shl",
+        "category": "SF2",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF2-04_guarded_sdiv",
+        "category": "SF2",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF2-05_bug2a_sext_vs_zext",
+        "category": "SF2",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "R2C2RefinementError: R2C2 refinement FAILED for bug2a (op=sext_vs_zext, guarded=False): counterexample={'a': 2147483648}"
+      },
+      {
+        "id": "SF2-06_bug2b_unguarded_add_nsw",
+        "category": "SF2",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "R2C2RefinementError: R2C2 refinement FAILED for bug2b (op=add_nsw, guarded=False): counterexample={'a': 2147483647, 'b': 1}"
+      },
+      {
+        "id": "SF3-01_disjoint_mut_mut",
+        "category": "SF3",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF3-02_shared_overlap_ok",
+        "category": "SF3",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF3-03_exact_view_bound",
+        "category": "SF3",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF3-04_bug3a_mut_shared_overlap",
+        "category": "SF3",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "PartialBorrowError: Partial-borrow violation in bug3a_ms: overlapping mut/shared borrow on fields [1]"
+      },
+      {
+        "id": "SF3-05_bug3a_mut_mut_overlap",
+        "category": "SF3",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "PartialBorrowError: Partial-borrow violation in bug3a_mm: overlapping mut/mut borrow on fields [1]"
+      },
+      {
+        "id": "SF3-06_bug3b_callee_view_escape",
+        "category": "SF3",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "PartialBorrowError: Partial-borrow violation in bug3b: callee view escape on undeclared fields [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]"
+      },
+      {
+        "id": "SF4-01_branchless_umin_win64",
+        "category": "SF4",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF4-02_xor_self_eq_mov0_regs",
+        "category": "SF4",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF4-03_sysv_rsi_rdi_scratch_ok",
+        "category": "SF4",
+        "expect_pass": true,
+        "actual_pass": true,
+        "matched": true,
+        "diagnostic": ""
+      },
+      {
+        "id": "SF4-04_bug4a_add1_vs_inc_cf",
+        "category": "SF4",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "X86ABIViolationError: sail-x86 ABI check failed for add_rax_1: block equivalence divergence (counterexample={'rax': 0, 'rcx': 0, 'rdx': 0, 'rbx': 0, 'rsp': 0, 'rbp': 0, 'rsi': 0, 'rdi': 0, 'r8': 0, 'r9': 0, 'r10': 0, 'r11': 0, 'r12': 0, 'r13': 0, 'r14': 0, 'r15': 0, 'in_cf': True, 'in_zf': False, 'in_sf': False, 'in_of': False})"
+      },
+      {
+        "id": "SF4-05_bug4b_win64_rsi_rdi_clobber",
+        "category": "SF4",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "X86ABIViolationError: sail-x86 ABI check failed for win64_clobber: win64 callee-saved clobber: ['rsi', 'rdi'] (mask=0xc0)"
+      },
+      {
+        "id": "SF4-06_stack_misaligned_8b",
+        "category": "SF4",
+        "expect_pass": false,
+        "actual_pass": false,
+        "matched": true,
+        "diagnostic": "X86ABIViolationError: sail-x86 ABI check failed for rsp_bad: 16-byte stack misalignment: entry=0x7fffffffe008, exit=0x7fffffffe008"
+      }
+    ]
+  },
+  "cohort_b": {
+    "self_bridge_audit": {
+      "repo": "safefficert-frontier",
+      "header_rel": "safefficert_avx512.h",
+      "bridge_rel": "native_bridge.py",
+      "passed": true,
+      "structs_checked": 2,
+      "functions_checked": 15,
+      "static_asserts_checked": 2,
+      "struct_details": [
+        {
+          "c_struct": "SfcX86Instr",
+          "py_struct": "SfcX86Instr",
+          "sizeof": 24,
+          "alignof": 8,
+          "fields": 5,
+          "ok": true
+        },
+        {
+          "c_struct": "SfcX86State",
+          "py_struct": "SfcX86State",
+          "sizeof": 136,
+          "alignof": 8,
+          "fields": 6,
+          "ok": true
+        }
+      ],
+      "mismatches": []
+    },
+    "constellation_channel1": {
+      "repos_audited": 13,
+      "repos_passed": 13,
+      "total_structs_verified": 17,
+      "total_functions_verified": 169,
+      "zero_sibling_writes": true,
+      "repos": [
+        {
+          "repo": "vistacert-frontier",
+          "header_rel": "csrc/vistacert_core.h",
+          "bridge_rel": "src/vistacert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 1,
+          "functions_checked": 17,
+          "static_asserts_checked": 1,
+          "struct_details": [
+            {
+              "c_struct": "VistaFacetAccum",
+              "py_struct": "VistaFacetAccum40B",
+              "sizeof": 40,
+              "alignof": 8,
+              "fields": 5,
+              "ok": true
+            }
+          ],
+          "mismatches": []
+        },
+        {
+          "repo": "sqlcert-frontier",
+          "header_rel": "csrc/sqlcert_core.h",
+          "bridge_rel": "src/sqlcert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 7,
+          "functions_checked": 19,
+          "static_asserts_checked": 0,
+          "struct_details": [
+            {
+              "c_struct": "SqlCertBagDistinctResult",
+              "py_struct": "SqlCertBagDistinctResult",
+              "sizeof": 32,
+              "alignof": 8,
+              "fields": 5,
+              "ok": true
+            },
+            {
+              "c_struct": "SqlCertFanoutResult",
+              "py_struct": "SqlCertFanoutResult",
+              "sizeof": 64,
+              "alignof": 8,
+              "fields": 9,
+              "ok": true
+            },
+            {
+              "c_struct": "SqlCertTwoHopResult",
+              "py_struct": "SqlCertTwoHopResult",
+              "sizeof": 32,
+              "alignof": 8,
+              "fields": 5,
+              "ok": true
+            },
+            {
+              "c_struct": "SqlCertLeftPushdownResult",
+              "py_struct": "SqlCertLeftPushdownResult",
+              "sizeof": 24,
+              "alignof": 8,
+              "fields": 4,
+              "ok": true
+            },
+            {
+              "c_struct": "SqlCertNotInResult",
+              "py_struct": "SqlCertNotInResult",
+              "sizeof": 24,
+              "alignof": 4,
+              "fields": 6,
+              "ok": true
+            },
+            {
+              "c_struct": "SqlCertCountResult",
+              "py_struct": "SqlCertCountResult",
+              "sizeof": 24,
+              "alignof": 8,
+              "fields": 4,
+              "ok": true
+            },
+            {
+              "c_struct": "SqlCertAvgDecompResult",
+              "py_struct": "SqlCertAvgDecompResult",
+              "sizeof": 24,
+              "alignof": 8,
+              "fields": 4,
+              "ok": true
+            }
+          ],
+          "mismatches": []
+        },
+        {
+          "repo": "datalog-guard-frontier",
+          "header_rel": "csrc/datalog_guard_core.h",
+          "bridge_rel": "src/datalog_guard/native_bridge.py",
+          "passed": true,
+          "structs_checked": 3,
+          "functions_checked": 31,
+          "static_asserts_checked": 0,
+          "struct_details": [
+            {
+              "c_struct": "dg_derived_atom_t",
+              "py_struct": "_CDerivedAtom",
+              "sizeof": 32,
+              "alignof": 8,
+              "fields": 5,
+              "ok": true
+            },
+            {
+              "c_struct": "dg_receipt_t",
+              "py_struct": "_CReceipt",
+              "sizeof": 96,
+              "alignof": 8,
+              "fields": 7,
+              "ok": true
+            },
+            {
+              "c_struct": "dg_monitor_stats_t",
+              "py_struct": "_CMonitorStats",
+              "sizeof": 48,
+              "alignof": 8,
+              "fields": 11,
+              "ok": true
+            }
+          ],
+          "mismatches": []
+        },
+        {
+          "repo": "simdcert-frontier",
+          "header_rel": "csrc/simdcert_avx512.h",
+          "bridge_rel": "src/simdcert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 0,
+          "functions_checked": 11,
+          "static_asserts_checked": 0,
+          "struct_details": [],
+          "mismatches": []
+        },
+        {
+          "repo": "chopcert-frontier",
+          "header_rel": "csrc/chopcert_avx512.h",
+          "bridge_rel": "src/chopcert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 0,
+          "functions_checked": 6,
+          "static_asserts_checked": 0,
+          "struct_details": [],
+          "mismatches": []
+        },
+        {
+          "repo": "weakmemcert-frontier",
+          "header_rel": "csrc/weakmemcert_core.h",
+          "bridge_rel": "src/weakmemcert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 3,
+          "functions_checked": 8,
+          "static_asserts_checked": 0,
+          "struct_details": [
+            {
+              "c_struct": "WmcEvent",
+              "py_struct": "WmcEvent",
+              "sizeof": 24,
+              "alignof": 4,
+              "fields": 6,
+              "ok": true
+            },
+            {
+              "c_struct": "WmcGraph",
+              "py_struct": "WmcGraph",
+              "sizeof": 3592,
+              "alignof": 8,
+              "fields": 6,
+              "ok": true
+            },
+            {
+              "c_struct": "WmcEvalResult",
+              "py_struct": "WmcEvalResult",
+              "sizeof": 568,
+              "alignof": 8,
+              "fields": 8,
+              "ok": true
+            }
+          ],
+          "mismatches": []
+        },
+        {
+          "repo": "typeconfguard-frontier",
+          "header_rel": "csrc/typeconfguard_core.h",
+          "bridge_rel": "src/typeconfguard/native_bridge.py",
+          "passed": true,
+          "structs_checked": 2,
+          "functions_checked": 6,
+          "static_asserts_checked": 0,
+          "struct_details": [
+            {
+              "c_struct": "TcgEffNode",
+              "py_struct": "_TcgEffNode",
+              "sizeof": 56,
+              "alignof": 8,
+              "fields": 10,
+              "ok": true
+            },
+            {
+              "c_struct": "TcgTreeVerdict",
+              "py_struct": "_TcgTreeVerdict",
+              "sizeof": 24,
+              "alignof": 8,
+              "fields": 7,
+              "ok": true
+            }
+          ],
+          "mismatches": []
+        },
+        {
+          "repo": "eqabscert-frontier",
+          "header_rel": "csrc/eqabscert_core.h",
+          "bridge_rel": "src/eqabscert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 1,
+          "functions_checked": 6,
+          "static_asserts_checked": 0,
+          "struct_details": [
+            {
+              "c_struct": "EqAbsInterval",
+              "py_struct": "EqAbsIntervalC",
+              "sizeof": 24,
+              "alignof": 8,
+              "fields": 7,
+              "ok": true
+            }
+          ],
+          "mismatches": []
+        },
+        {
+          "repo": "tokencert-frontier",
+          "header_rel": "csrc/tokencert_core.h",
+          "bridge_rel": "src/tokencert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 0,
+          "functions_checked": 17,
+          "static_asserts_checked": 0,
+          "struct_details": [],
+          "mismatches": []
+        },
+        {
+          "repo": "probcert-frontier",
+          "header_rel": "csrc/probcert_core.h",
+          "bridge_rel": "src/probcert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 0,
+          "functions_checked": 13,
+          "static_asserts_checked": 0,
+          "struct_details": [],
+          "mismatches": []
+        },
+        {
+          "repo": "costcert-frontier",
+          "header_rel": "csrc/costcert_core.h",
+          "bridge_rel": "src/costcert/native_bridge.py",
+          "passed": true,
+          "structs_checked": 0,
+          "functions_checked": 11,
+          "static_asserts_checked": 0,
+          "struct_details": [],
+          "mismatches": []
+        },
+        {
+          "repo": "certflow-frontier",
+          "header_rel": "csrc/certflow_kernels.h",
+          "bridge_rel": "src/certflow/codegen_avx512.py",
+          "passed": true,
+          "structs_checked": 0,
+          "functions_checked": 12,
+          "static_asserts_checked": 0,
+          "struct_details": [],
+          "mismatches": []
+        },
+        {
+          "repo": "einsumcert-frontier",
+          "header_rel": "csrc/einsumcert_kernels.h",
+          "bridge_rel": "src/einsumcert/codegen_avx512.py",
+          "passed": true,
+          "structs_checked": 0,
+          "functions_checked": 12,
+          "static_asserts_checked": 0,
+          "struct_details": [],
+          "mismatches": []
+        }
+      ]
+    },
+    "keymend_rust_readonly": {
+      "files_scanned": 21,
+      "total_unsafe_lines": 124,
+      "total_unsafe_blocks": 104,
+      "total_unsafe_fns": 14,
+      "total_unsafe_externs": 6,
+      "total_unsafe_impls": 0,
+      "total_safety_comments": 0,
+      "total_win32_ffi_imports": 81,
+      "read_only_verified": true,
+      "files": [
+        {
+          "rel_path": "src/bin/keymend.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/bin/keymend_uia.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/config.rs",
+          "unsafe_lines": 1,
+          "unsafe_blocks": 1,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 3
+        },
+        {
+          "rel_path": "src/engine/buffer.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/engine/dictionary.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/engine/guards.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/engine/mod.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/engine/rules.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/engine/symspell.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/engine/undo.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/json.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/lib.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/win/hook.rs",
+          "unsafe_lines": 6,
+          "unsafe_blocks": 4,
+          "unsafe_fns": 0,
+          "unsafe_externs": 2,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 8
+        },
+        {
+          "rel_path": "src/win/inject.rs",
+          "unsafe_lines": 15,
+          "unsafe_blocks": 12,
+          "unsafe_fns": 3,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 7
+        },
+        {
+          "rel_path": "src/win/io_worker.rs",
+          "unsafe_lines": 0,
+          "unsafe_blocks": 0,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 0
+        },
+        {
+          "rel_path": "src/win/mod.rs",
+          "unsafe_lines": 19,
+          "unsafe_blocks": 18,
+          "unsafe_fns": 0,
+          "unsafe_externs": 1,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 15
+        },
+        {
+          "rel_path": "src/win/safety.rs",
+          "unsafe_lines": 8,
+          "unsafe_blocks": 7,
+          "unsafe_fns": 0,
+          "unsafe_externs": 1,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 12
+        },
+        {
+          "rel_path": "src/win/settings_ui.rs",
+          "unsafe_lines": 49,
+          "unsafe_blocks": 44,
+          "unsafe_fns": 3,
+          "unsafe_externs": 2,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 15
+        },
+        {
+          "rel_path": "src/win/startup.rs",
+          "unsafe_lines": 3,
+          "unsafe_blocks": 3,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 2
+        },
+        {
+          "rel_path": "src/win/theme.rs",
+          "unsafe_lines": 13,
+          "unsafe_blocks": 5,
+          "unsafe_fns": 8,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 13
+        },
+        {
+          "rel_path": "src/win/tray.rs",
+          "unsafe_lines": 10,
+          "unsafe_blocks": 10,
+          "unsafe_fns": 0,
+          "unsafe_externs": 0,
+          "unsafe_impls": 0,
+          "safety_comments": 0,
+          "win32_ffi_imports": 6
+        }
+      ]
+    },
+    "avx512_benchmark_200k": {
+      "n_records": 200000,
+      "n_trials": 20,
+      "n_boot": 5000,
+      "avx512f_active": true,
+      "total_differential_mismatches": 0,
+      "kernels": [
+        {
+          "kernel": "sf1_abi_layouts",
+          "n_records": 200000,
+          "expected_fail_count": 10000,
+          "differential_mismatches": 0,
+          "avx512_median_ms": 0.1583,
+          "scalar_median_ms": 0.2135,
+          "python_median_ms": 17.3426,
+          "avx512_mrec_per_s": 1263.42,
+          "scalar_mrec_per_s": 936.77,
+          "python_mrec_per_s": 11.5323,
+          "avx512_vs_scalar": {
+            "median_speedup": 1.7364,
+            "ci95_low": 1.3135,
+            "ci95_high": 1.7747,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          },
+          "avx512_vs_python": {
+            "median_speedup": 122.476,
+            "ci95_low": 107.7465,
+            "ci95_high": 129.667,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          }
+        },
+        {
+          "kernel": "sf1_slice_overlaps",
+          "n_records": 200000,
+          "expected_fail_count": 10000,
+          "differential_mismatches": 0,
+          "avx512_median_ms": 0.0861,
+          "scalar_median_ms": 0.1801,
+          "python_median_ms": 16.1814,
+          "avx512_mrec_per_s": 2322.88,
+          "scalar_mrec_per_s": 1110.49,
+          "python_mrec_per_s": 12.3599,
+          "avx512_vs_scalar": {
+            "median_speedup": 2.2916,
+            "ci95_low": 2.0386,
+            "ci95_high": 2.4437,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          },
+          "avx512_vs_python": {
+            "median_speedup": 200.3147,
+            "ci95_low": 145.9037,
+            "ci95_high": 210.0864,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          }
+        },
+        {
+          "kernel": "sf3_partial_borrows",
+          "n_records": 200000,
+          "expected_fail_count": 9633,
+          "differential_mismatches": 0,
+          "avx512_median_ms": 0.0881,
+          "scalar_median_ms": 0.9548,
+          "python_median_ms": 21.9152,
+          "avx512_mrec_per_s": 2270.15,
+          "scalar_mrec_per_s": 209.47,
+          "python_mrec_per_s": 9.1261,
+          "avx512_vs_scalar": {
+            "median_speedup": 11.6445,
+            "ci95_low": 9.8269,
+            "ci95_high": 14.4871,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          },
+          "avx512_vs_python": {
+            "median_speedup": 249.6815,
+            "ci95_low": 224.3284,
+            "ci95_high": 335.5944,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          }
+        },
+        {
+          "kernel": "sf4_x86_blocks_and_abi",
+          "n_records": 200000,
+          "expected_fail_count": 9000,
+          "differential_mismatches": 0,
+          "avx512_median_ms": 0.0973,
+          "scalar_median_ms": 0.2122,
+          "python_median_ms": 23.2439,
+          "avx512_mrec_per_s": 2055.5,
+          "scalar_mrec_per_s": 942.51,
+          "python_mrec_per_s": 8.6044,
+          "avx512_vs_scalar": {
+            "median_speedup": 2.1603,
+            "ci95_low": 1.7695,
+            "ci95_high": 2.2866,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          },
+          "avx512_vs_python": {
+            "median_speedup": 228.7051,
+            "ci95_low": 165.5548,
+            "ci95_high": 250.2405,
+            "n_trials": 20.0,
+            "n_boot": 5000.0
+          }
+        }
+      ]
+    }
+  },
+  "cohort_c": {
+    "total_attacks": 12,
+    "blocked": 12,
+    "all_blocked": true,
+    "attacks": [
+      {
+        "id": "ATK-01",
+        "title": "Packed C struct vs natural Rust/ctypes struct (BUG1a: 9B vs 16B)",
+        "blocked": true,
+        "exception": "LayoutMismatchError",
+        "message": "Field[1] (b/b) offset mismatch: C=1 vs target=8; Field[1] (b/b) align mismatch: C=1 vs target=8; Total sizeof mismatch: C=9 vs target=16; Total alignof mismatch: C=1 vs target=8"
+      },
+      {
+        "id": "ATK-02",
+        "title": "Invalid bool niche byte 0x40 across FFI (BUG1b)",
+        "blocked": true,
+        "exception": "NicheViolationError",
+        "message": "Raw value 64 violates niche domain for ABI type bool"
+      },
+      {
+        "id": "ATK-03",
+        "title": "Overlapping mutable FFI slices [0x1000,0x1010) & [0x1008,0x1018) (BUG1b)",
+        "blocked": true,
+        "exception": "SliceAliasingError",
+        "message": "Overlapping mutable slices [0x1000, 0x1010) and [0x1008, 0x1018) collide at 0x1008"
+      },
+      {
+        "id": "ATK-04",
+        "title": "Signed vs unsigned FFI signature mismatch (i32 vs u32)",
+        "blocked": true,
+        "exception": "LayoutMismatchError",
+        "message": "Function f arg[0] ABI mismatch: C=i32(4B,signed=True) vs target=u32(4B,signed=False)"
+      },
+      {
+        "id": "ATK-05",
+        "title": "64-bit unsigned slice wraparound (0xFFFFFFFFFFFFFFF8 + 16)",
+        "blocked": true,
+        "exception": "SliceAliasingError",
+        "message": "Slice 1 wraps 64-bit address space: base=0xfffffffffffffff8, len=16"
+      },
+      {
+        "id": "ATK-06",
+        "title": "R2C2 SignExt vs ZeroExt bit-31 sign flip 0x80000000 (BUG2a)",
+        "blocked": true,
+        "exception": "R2C2RefinementError",
+        "message": "R2C2 refinement FAILED for atk06 (op=sext_vs_zext, guarded=False): counterexample={'a': 2147483648}"
+      },
+      {
+        "id": "ATK-07",
+        "title": "R2C2 unguarded i32 nsw overflow INT32_MAX + 1 (BUG2b)",
+        "blocked": true,
+        "exception": "R2C2RefinementError",
+        "message": "R2C2 refinement FAILED for atk07 (op=add_nsw, guarded=False): counterexample={'a': 2147483647, 'b': 1}"
+      },
+      {
+        "id": "ATK-08",
+        "title": "Overlapping &mut + & partial-borrow views 0x3 & 0x6 (BUG3a)",
+        "blocked": true,
+        "exception": "PartialBorrowError",
+        "message": "Partial-borrow violation in atk08: overlapping mut/shared borrow on fields [1]"
+      },
+      {
+        "id": "ATK-09",
+        "title": "Callee view escape accessing undeclared fields 0xFFFF on 0x8000 (BUG3b)",
+        "blocked": true,
+        "exception": "PartialBorrowError",
+        "message": "Partial-borrow violation in atk09: callee view escape on undeclared fields [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]"
+      },
+      {
+        "id": "ATK-10",
+        "title": "x86-64 add rax, 1 vs inc rax CF carry-flag clobber (BUG4a)",
+        "blocked": true,
+        "exception": "X86ABIViolationError",
+        "message": "sail-x86 ABI check failed for atk10_opt: block equivalence divergence (counterexample={'rax': 0, 'rcx': 0, 'rdx': 0, 'rbx': 0, 'rsp': 0, 'rbp': 0, 'rsi': 0, 'rdi': 0, 'r8': 0, 'r9': 0, 'r10': 0, 'r11': 0, 'r12': 0, 'r13': 0, 'r14': 0, 'r15': 0, 'in_cf': True, 'in_zf': False, 'in_sf': False, 'in_of': False})"
+      },
+      {
+        "id": "ATK-11",
+        "title": "SysV-on-Win64 RSI/RDI callee-saved clobber 0x00C0 (BUG4b) + RSP misalign",
+        "blocked": true,
+        "exception": "X86ABIViolationError",
+        "message": "sail-x86 ABI check failed for atk11: win64 callee-saved clobber: ['rsi', 'rdi'] (mask=0xc0); 16-byte stack misalignment: entry=0x7fffffffe008, exit=0x7fffffffe008"
+      },
+      {
+        "id": "ATK-12",
+        "title": "Meta fail-closed gates: Z3 timeout + vacuous SAT(H) + unknown key + SHA-256 tamper",
+        "blocked": true,
+        "exception": "CertificateTamperError",
+        "message": "SHA-256 integrity mismatch: sidecar=d54f003ec77d2aef096e5c8c50be77eb42b2514bfb235478e0cd571401dc6a11, py=5158de1e02897ca7492fd7778c5b7c7fe593b22842269d017c402007b0ea9fd4, cpp=5158de1e02897ca7492fd7778c5b7c7fe593b22842269d017c402007b0ea9fd4"
+      }
+    ]
+  }
+}

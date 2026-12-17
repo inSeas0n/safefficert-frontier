@@ -1,0 +1,30 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Lean 4 build cache
+lean/.lake/
+
+# Native build outputs
+artifacts/build/*.dll
+artifacts/build/*.so
+artifacts/build/*.dylib
+artifacts/build/*.obj
+artifacts/build/*.o
+artifacts/build/*.exp
+artifacts/build/*.lib
+artifacts/build/*.pdb
+artifacts/build/*.ilk
+artifacts/build/_build_*.bat
+
+# Scratch / OS
+out/
+.DS_Store
+Thumbs.db

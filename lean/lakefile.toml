@@ -1,0 +1,16 @@
+name = "safefficert"
+version = "1.0.0"
+defaultTargets = ["SafeFFICert", "Challenge"]
+
+moreLeanArgs = [
+  "-DwarningAsError=true",
+  "-Dwarn.sorry=true",
+  "-Dlinter.unusedSimpArgs=true",
+  "-Dlinter.unusedVariables=true"
+]
+
+[[lean_lib]]
+name = "SafeFFICert"
+
+[[lean_lib]]
+name = "Challenge"

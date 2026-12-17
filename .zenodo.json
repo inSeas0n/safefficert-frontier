@@ -1,0 +1,39 @@
+{
+  "title": "SafeFFICert: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and sail-x86 Win64/SysV ABI Certifier",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "description": "SafeFFICert v1.0.0: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and sail-x86 Win64/SysV ABI Certifier with a 6-module Pure-Init Lean 4.37.0 tower, separated QF_LIA/QF_BV Z3 verifier, zero-dependency zero-FMA C++20/AVX-512 native engine, and 3-way semantic-fidelity guard. Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "keywords": [
+    "FFI verification",
+    "Rust unsafe contracts",
+    "C ABI layout",
+    "R2C2 LLVM IR refinement",
+    "partial borrows",
+    "view types",
+    "x86-64 ABI",
+    "Lean 4",
+    "Z3",
+    "AVX-512"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/safefficert-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

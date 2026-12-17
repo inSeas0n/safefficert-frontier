@@ -1,0 +1,51 @@
+{
+  "schema_version": "safefficert-golden-v1",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "sf1_layouts": [
+    {"id": "u8_u64_natural", "packed": false, "size": 16, "align": 8, "offsets": [0, 8], "sizes": [1, 8], "aligns": [1, 8]},
+    {"id": "u8_u64_packed_bug1a", "packed": true, "size": 9, "align": 1, "offsets": [0, 1], "sizes": [1, 8], "aligns": [1, 1]},
+    {"id": "vista_facet_accum_40b", "packed": false, "size": 40, "align": 8, "offsets": [0, 8, 16, 24, 32], "sizes": [8, 8, 8, 8, 8], "aligns": [8, 8, 8, 8, 8]},
+    {"id": "dg_derived_atom_32b", "packed": false, "size": 32, "align": 8, "offsets": [0, 8, 16, 24, 25], "sizes": [8, 8, 8, 1, 7], "aligns": [8, 8, 8, 1, 1]},
+    {"id": "dg_receipt_96b", "packed": false, "size": 96, "align": 8, "offsets": [0, 8, 16, 24, 25, 26, 91], "sizes": [8, 8, 8, 1, 1, 65, 5], "aligns": [8, 8, 8, 1, 1, 1, 1]},
+    {"id": "mixed_align_32b", "packed": false, "size": 32, "align": 8, "offsets": [0, 2, 4, 8, 12, 16, 24], "sizes": [1, 2, 1, 4, 1, 8, 1], "aligns": [1, 2, 1, 4, 1, 8, 1]}
+  ],
+  "sf1_niches": [
+    {"id": "bool_zero_ok", "raw": 0, "valid": true},
+    {"id": "bool_one_ok", "raw": 1, "valid": true},
+    {"id": "bool_two_bad", "raw": 2, "valid": false},
+    {"id": "bool_64_bug1b", "raw": 64, "valid": false},
+    {"id": "bool_255_bad", "raw": 255, "valid": false}
+  ],
+  "sf1_slices": [
+    {"id": "disjoint_adjacent_ok", "base1": 4096, "len1": 16, "base2": 4112, "len2": 16, "no_wrap1": true, "no_wrap2": true, "disjoint": true, "safe": true},
+    {"id": "disjoint_reversed_ok", "base1": 8192, "len1": 64, "base2": 4096, "len2": 128, "no_wrap1": true, "no_wrap2": true, "disjoint": true, "safe": true},
+    {"id": "overlap_bug1b", "base1": 4096, "len1": 16, "base2": 4104, "len2": 16, "no_wrap1": true, "no_wrap2": true, "disjoint": false, "safe": false},
+    {"id": "wrap_atk05", "base1": 18446744073709551608, "len1": 16, "base2": 4096, "len2": 16, "no_wrap1": false, "no_wrap2": true, "disjoint": true, "safe": false},
+    {"id": "zero_len_ok", "base1": 4096, "len1": 0, "base2": 4096, "len2": 16, "no_wrap1": true, "no_wrap2": true, "disjoint": true, "safe": true}
+  ],
+  "sf2_r2c2": [
+    {"id": "safe_pos_add", "a": 100, "b": 250, "sext_a": 100, "zext_a": 100, "sext_sum32": 350, "sum_sext64": 350, "nsw_guard": true, "add_refines": true, "sext_eq_zext": true},
+    {"id": "safe_neg_add", "a": 4294966296, "b": 450, "sext_a": 18446744073709550616, "zext_a": 4294966296, "sext_sum32": 18446744073709551066, "sum_sext64": 18446744073709551066, "nsw_guard": true, "add_refines": true, "sext_eq_zext": false},
+    {"id": "safe_boundary_max", "a": 2147483646, "b": 1, "sext_a": 2147483646, "zext_a": 2147483646, "sext_sum32": 2147483647, "sum_sext64": 2147483647, "nsw_guard": true, "add_refines": true, "sext_eq_zext": true},
+    {"id": "bug2a_sign_flip_0x80000000", "a": 2147483648, "b": 0, "sext_a": 18446744071562067968, "zext_a": 2147483648, "sext_sum32": 18446744071562067968, "sum_sext64": 18446744071562067968, "nsw_guard": true, "add_refines": true, "sext_eq_zext": false},
+    {"id": "bug2b_int32_max_plus_1", "a": 2147483647, "b": 1, "sext_a": 2147483647, "zext_a": 2147483647, "sext_sum32": 18446744071562067968, "sum_sext64": 2147483648, "nsw_guard": false, "add_refines": false, "sext_eq_zext": true},
+    {"id": "bug2b_spec_witness", "a": 2147483647, "b": 1608515583, "sext_a": 2147483647, "zext_a": 2147483647, "sext_sum32": 18446744073170583550, "sum_sext64": 3755999230, "nsw_guard": false, "add_refines": false, "sext_eq_zext": true}
+  ],
+  "sf3_borrows": [
+    {"id": "disjoint_mut_mut_ok", "m1": "mut", "v1": 15, "m2": "mut", "v2": 240, "access": 5, "compatible": true, "view_contained": true, "safe": true},
+    {"id": "shared_overlap_ok", "m1": "shared", "v1": 255, "m2": "shared", "v2": 255, "access": 15, "compatible": true, "view_contained": true, "safe": true},
+    {"id": "bug3a_mut_shared_overlap", "m1": "mut", "v1": 3, "m2": "shared", "v2": 6, "access": 3, "compatible": false, "view_contained": true, "safe": false},
+    {"id": "bug3a_mut_mut_overlap", "m1": "mut", "v1": 3, "m2": "mut", "v2": 6, "access": 3, "compatible": false, "view_contained": true, "safe": false},
+    {"id": "bug3b_view_escape", "m1": "mut", "v1": 32768, "m2": "mut", "v2": 32767, "access": 65535, "compatible": true, "view_contained": false, "safe": false},
+    {"id": "exact_view_contained_ok", "m1": "mut", "v1": 32768, "m2": "mut", "v2": 32767, "access": 32768, "compatible": true, "view_contained": true, "safe": true}
+  ],
+  "sf4_x86": [
+    {"id": "branchless_umin_lt", "rax_in": 17, "rcx_in": 42, "rsp_in": 140737488347136, "cf_in": false, "rax_out": 17, "rdx_out": 17, "cf_out": true, "zf_out": false, "sf_out": true, "of_out": false, "clobber_mask": 4, "win64_safe": true, "sysv_safe": true, "rsp_aligned16": true},
+    {"id": "branchless_umin_gt", "rax_in": 99, "rcx_in": 42, "rsp_in": 140737488347136, "cf_in": false, "rax_out": 99, "rdx_out": 42, "cf_out": false, "zf_out": false, "sf_out": false, "of_out": false, "clobber_mask": 4, "win64_safe": true, "sysv_safe": true, "rsp_aligned16": true},
+    {"id": "branchless_umax_gt", "rax_in": 99, "rcx_in": 42, "rsp_in": 140737488347136, "cf_in": false, "rax_out": 99, "rdx_out": 99, "cf_out": false, "zf_out": false, "sf_out": false, "of_out": false, "clobber_mask": 4, "win64_safe": true, "sysv_safe": true, "rsp_aligned16": true},
+    {"id": "bug4a_add_imm1_cf_clobber", "rax_in": 0, "rcx_in": 0, "rsp_in": 140737488347136, "cf_in": true, "rax_out": 1, "rdx_out": 0, "cf_out": false, "zf_out": false, "sf_out": false, "of_out": false, "clobber_mask": 1, "win64_safe": true, "sysv_safe": true, "rsp_aligned16": true},
+    {"id": "bug4a_inc_cf_preserve", "rax_in": 0, "rcx_in": 0, "rsp_in": 140737488347136, "cf_in": true, "rax_out": 1, "rdx_out": 0, "cf_out": true, "zf_out": false, "sf_out": false, "of_out": false, "clobber_mask": 1, "win64_safe": true, "sysv_safe": true, "rsp_aligned16": true},
+    {"id": "bug4b_sysv_rsi_rdi_clobber", "rax_in": 0, "rcx_in": 0, "rsp_in": 140737488347136, "cf_in": false, "rax_out": 0, "rdx_out": 0, "cf_out": false, "zf_out": false, "sf_out": false, "of_out": false, "clobber_mask": 192, "win64_safe": false, "sysv_safe": true, "rsp_aligned16": true},
+    {"id": "stack_misaligned_8b", "rax_in": 0, "rcx_in": 0, "rsp_in": 140737488347144, "cf_in": false, "rax_out": 0, "rdx_out": 0, "cf_out": false, "zf_out": true, "sf_out": false, "of_out": false, "clobber_mask": 1, "win64_safe": true, "sysv_safe": true, "rsp_aligned16": false}
+  ]
+}
