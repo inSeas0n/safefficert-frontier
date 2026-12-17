@@ -24,6 +24,18 @@ artifacts/build/*.pdb
 artifacts/build/*.ilk
 artifacts/build/_build_*.bat
 
+# Ephemeral paper build outputs (preserve paper/assets/*.pdf)
+paper/*.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
 # Scratch / OS
 out/
 .DS_Store

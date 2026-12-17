@@ -11,5 +11,11 @@
 *.h text eol=lf
 *.cpp text eol=lf
 *.sha256 text eol=lf
+*.tex text eol=lf
+*.sty text eol=lf
+*.bib text eol=lf
+*.svg text eol=lf
+*.pdf binary
 LICENSE text eol=lf
 LICENSE-DATA-CC0 text eol=lf
+LICENSE-DOCS-CC-BY-4.0 text eol=lf

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" role="img" aria-labelledby="safeffi-hero-light-t safeffi-hero-light-d">
+  <title id="safeffi-hero-light-t">SafeFFICert: FFI, R2C2 &amp; ABI Certifier</title>
+  <desc id="safeffi-hero-light-d">C-ABI Layouts, R2C2 LLVM-IR Refinement, View-Typed Borrows &amp; sail-x86 Win64/SysV</desc>
+  <defs>
+    <linearGradient id="safeffi-hero-light-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3085FF"/>
+      <stop offset="20%" stop-color="#81A2FD"/>
+      <stop offset="44%" stop-color="#FE53A0"/>
+      <stop offset="58%" stop-color="#FC413F"/>
+      <stop offset="76%" stop-color="#FDC701"/>
+      <stop offset="90%" stop-color="#01AD57"/>
+      <stop offset="100%" stop-color="#3CC5E9"/>
+    </linearGradient>
+    <clipPath id="safeffi-hero-light-card-clip">
+      <rect x="8" y="8" width="884" height="402" rx="20"/>
+    </clipPath>
+    <radialGradient id="safeffi-hero-light-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#7472FE" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#7472FE" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#7472FE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="safeffi-hero-light-emb-bg" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#211D42"/>
+      <stop offset="58%" stop-color="#111124"/>
+      <stop offset="100%" stop-color="#080812"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="402" rx="20" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="1.2"/>
+  <g clip-path="url(#safeffi-hero-light-card-clip)">
+    <rect x="8" y="8" width="884" height="402" fill="url(#safeffi-hero-light-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#safeffi-hero-light-crown)"/>
+  </g>
+  <g>
+    <circle cx="104.0" cy="112.0" r="66.0" fill="url(#safeffi-hero-light-emb-bg)" stroke="#424087" stroke-width="2.5"/>
+    <line x1="104.0" y1="76.4" x2="75.0" y2="108.0" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
+    <line x1="104.0" y1="76.4" x2="104.0" y2="110.7" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
+    <line x1="104.0" y1="76.4" x2="133.0" y2="108.0" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
+    <line x1="75.0" y1="108.0" x2="71.0" y2="141.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="75.0" y1="108.0" x2="92.1" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="104.0" y1="110.7" x2="92.1" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="104.0" y1="110.7" x2="115.9" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="133.0" y1="108.0" x2="115.9" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="133.0" y1="108.0" x2="137.0" y2="141.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <circle cx="104.0" cy="76.4" r="13" fill="#1CD173" fill-opacity="0.22"/>
+    <circle cx="104.0" cy="76.4" r="7.5" fill="#1CD173" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="75.0" cy="108.0" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
+    <circle cx="104.0" cy="110.7" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
+    <circle cx="133.0" cy="108.0" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
+    <circle cx="71.0" cy="141.0" r="4.5" fill="#4C96FF"/>
+    <circle cx="92.1" cy="145.0" r="4.5" fill="#4C96FF"/>
+    <circle cx="115.9" cy="145.0" r="4.5" fill="#4C96FF"/>
+    <circle cx="137.0" cy="141.0" r="4.5" fill="#4C96FF"/>
+  </g>
+  <g transform="translate(208.0,50.0)">
+    <path d="M 0 -8.0 A 8.0 8.0 0 0 1 8.0 0" fill="none" stroke="#4285F4" stroke-width="3.4"/>
+    <path d="M 8.0 0 A 8.0 8.0 0 0 1 0 8.0" fill="none" stroke="#EA4335" stroke-width="3.4"/>
+    <path d="M 0 8.0 A 8.0 8.0 0 0 1 -8.0 0" fill="none" stroke="#FBBC04" stroke-width="3.4"/>
+    <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
+    <circle cx="0" cy="0" r="3.7" fill="#FFFFFF"/>
+  </g>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.6" font-weight="700" letter-spacing="0.35" fill="#4D48D6">PURE-INIT LEAN 4.37.0 + Z3 + AVX-512F · v1.0.0 · 0 B GPU</text>
+  <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="29.0" font-weight="800" letter-spacing="-0.6" fill="#181A1D">SafeFFICert: FFI, R2C2 &amp; ABI Certifier</text>
+  <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#3B4048">C-ABI Layouts, R2C2 LLVM-IR Refinement,</text>
+  <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#3B4048">View-Typed Borrows &amp; sail-x86 Win64/SysV</text>
+  <g transform="translate(32.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#C7C6FF" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#7472FE"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">78 Pub / 86 Lean</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#4D48D6">10 neg · 0 sorry · 0 Mathlib</text>
+  </g>
+  <g transform="translate(458.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#B8D4FF" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#3085FF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">2,323 M rec/s</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#1557C9">11.64× SF3 · 249.7× Py AVX-512</text>
+  </g>
+  <g transform="translate(32.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#9CE3C8" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#01AD57"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">35/35 0-Drift</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#0A7740">24/24 Z3 · 24/24 Cohort A</text>
+  </g>
+  <g transform="translate(458.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#FCDFA0" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#E5A000"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">12/12 Red-Team</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#945200">13 repos + 21 KeyMend .rs</text>
+  </g>
+</svg>

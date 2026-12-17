@@ -9,13 +9,18 @@
 #  pragma float_control(precise, on)
 #  pragma fp_contract(off)
 #  include <intrin.h>
-#  include <immintrin.h>
-#elif defined(__x86_64__) || defined(__i386__)
+#  if defined(__AVX512F__)
+#    include <immintrin.h>
+#  endif
+#elif defined(__clang__)
 #  pragma STDC FP_CONTRACT OFF
-#  include <cpuid.h>
-#  include <immintrin.h>
+#  if defined(__AVX512F__)
+#    include <immintrin.h>
+#  endif
 #else
-#  pragma STDC FP_CONTRACT OFF
+#  if defined(__AVX512F__)
+#    include <immintrin.h>
+#  endif
 #endif
 
 namespace {
@@ -91,6 +96,7 @@ inline void sha256_compress(uint32_t h[8], const uint8_t block[64]) noexcept {
     h[4] += e; h[5] += f; h[6] += g; h[7] += hh;
 }
 
+#if defined(__AVX512F__)
 constexpr uint8_t kPop4[16] = {
     0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4
 };
@@ -122,6 +128,7 @@ inline void store_mask8_bytes(uint8_t* dst, uint8_t m) noexcept {
     const uint64_t w = kMask8ToBytes.entries[m];
     std::memcpy(dst, &w, 8U);
 }
+#endif
 
 }  // namespace
 

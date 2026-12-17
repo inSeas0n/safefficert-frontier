@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  PYTHONUTF8: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Cache elan toolchains
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain') }}
+
+      - name: Install Lean 4 toolchain via elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          if ! command -v elan >/dev/null 2>&1; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          TOOLCHAIN="$(tr -d '\r\n' < lean/lean-toolchain)"
+          elan toolchain install "$TOOLCHAIN"
+          elan default "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4 proof tower & audit axioms (sequential)
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake -d lean build
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/Challenge.lean
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+
+      - name: Verify Lean negative controls fail on kernel elaboration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in lean/neg/neg_*.lean; do
+            echo "Checking negative control: $f"
+            if lake -d lean env lean "$f" >/tmp/neg.out 2>&1; then
+              echo "ERROR: negative control unexpectedly succeeded: $f"
+              cat /tmp/neg.out
+              exit 1
+            fi
+          done
+
+      - name: Set up uv & Python environment
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        shell: bash
+        run: uv sync --locked --extra dev
+
+      - name: Build portable C++20 native checker library
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/build
+          g++ -O2 -std=c++20 -ffp-contract=off -Wall -Wextra -shared -fPIC csrc/safefficert_avx512.cpp -o artifacts/build/safefficert_avx512.so
+
+      - name: Run separated QF_LIA/QF_BV Z3 suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-sync python proofs/symbolic/verify_safefficert_z3.py
+
+      - name: Run 3-way golden parity, pytest, ruff, and ty
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-sync safefficert verify-golden
+          uv run --no-sync pytest -v
+          uv run --no-sync ruff check .
+          uv run --no-sync ty check

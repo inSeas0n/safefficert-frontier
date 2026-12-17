@@ -1,0 +1,363 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\jdCategory{FFI ABI CONTRACTS, R2C2 REFINEMENT, PARTIAL BORROWS \& X86-64 CERTIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 17, 2026}
+\jdVerify{78 Pure-Init Lean~4.37.0 Thms $\cdot$ 33 Challenge Pins $\cdot$ 10 Neg.\ Controls}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{2,323~M/s SF1 $\cdot$ 11.64$\times$ SF3 AVX-512 $\cdot$ 13/13 Repo Audits}
+\jdRunningTitle{SafeFFICert: Proof-Carrying FFI, R2C2, Partial Borrows \& x86-64 ABI}
+\jdRepo{https://github.com/inSeas0n/safefficert-frontier}{github.com/inSeas0n/safefficert-frontier}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{SafeFFICert: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows, and \texttt{sail-x86} Win64/SysV ABI Certification}
+\jdSummary{Cross-language Foreign Function Interfaces (FFI) between C, Rust, Python \texttt{ctypes}, and hand-tuned x86-64 kernels concentrate four chronic soundness hazards beneath \texttt{unsafe} boundaries: silent struct packing and niche/aliasing mismatches (\texttt{BUG1a}/\texttt{BUG1b}), C-to-Rust signedness and \texttt{nsw}/\texttt{nuw} LLVM-IR translation divergences (\texttt{BUG2a}/\texttt{BUG2b}), overlapping mutable partial borrows and undeclared callee field escapes (\texttt{BUG3a}/\texttt{BUG3b}), and x86-64 flag or Win64/SysV callee-saved register clobbers (\texttt{BUG4a}/\texttt{BUG4b}). Here we present \textbf{SafeFFICert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying certification stack uniting four mechanized law families (\texttt{SF1}--\texttt{SF4}). A six-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{78} audited theorems, \texttt{33} Palomar \texttt{Challenge.lean} \texttt{\#guard\_msgs} pins, \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{native\_decide}, \texttt{10/10} kernel-failing negative controls) pairs with a separated \texttt{QF\_LIA}/\texttt{QF\_BV} Z3~5.5.0 verifier (\texttt{24/24} checks, \texttt{bv2int\_used = false}, \texttt{0} unknowns, mandatory \texttt{SAT} anti-vacuity before \texttt{UNSAT}, \texttt{342.06~ms}) and a zero-dependency zero-FMA C++20/\texttt{AVX-512F} batch engine with portable scalar fallback. SafeFFICert closes 3-way semantic-fidelity parity over \texttt{35/35} Lean-emitted golden vectors (\texttt{0} mismatches, \texttt{sizeof} \texttt{24}/\texttt{136}~B, SHA-256 \texttt{d54f003e...1dc6a11}), matches \texttt{24/24} structured suites (\texttt{100\%} recall, \texttt{0} false accepts), audits \texttt{13/13} settled Constellation FFI repos (\texttt{17} structs, \texttt{169} functions, \texttt{0} drift) plus \texttt{21} Rust source files (\texttt{124} \texttt{unsafe} lines) strictly read-only, reaches \texttt{2,322.9~M~rec/s} (\texttt{11.64$\times$} \texttt{AVX-512F}/scalar and \texttt{249.68$\times$} vs.\ Python on \texttt{SF3} at \texttt{200k} records, \texttt{0} diffs), and blocks \texttt{12/12} red-team exploits fail-closed.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_safefficert_hybrid.pdf}
+  \jdcaptiontwo{Safe Rust/Python FFI contracts, R2C2 refinement, partial borrows, \texttt{sail-x86} ABI certification, and Zen~5 \texttt{AVX-512F} throughput.}{\textbf{a}, Studio plate illustrating a crystalline FFI boundary bridge linked by translucent violet partial-borrow rings, flowing left-to-right into SafeFFICert's three verified pillars: \texttt{SF1}--\texttt{SF2} C-ABI layouts and R2C2 refinement (\texttt{13/13} Constellation repos, \texttt{17} structs, \texttt{169} FFI functions with \texttt{0} drift, \texttt{24/24} separated \texttt{QF\_LIA}/\texttt{QF\_BV} Z3 checks), \texttt{SF3}--\texttt{SF4} view-typed partial borrows and Win64/SysV x86-64 ABI checking (\texttt{2,322.9~M~rec/s} \texttt{SF1} slice scanning, \texttt{11.64$\times$} \texttt{AVX-512F}/scalar on \texttt{SF3}, read-only audit of \texttt{21} Rust \texttt{.rs} files), and the 6-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{78} audited theorems, \texttt{33} \texttt{Challenge.lean} pins, \texttt{10/10} failing negative controls, \texttt{35/35} 3-way golden parity, \texttt{24/24} Cohort~A suites, \texttt{12/12} red-team blocked). \textbf{b}, Quiescent AMD Ryzen~7 9800X3D \texttt{AVX-512F} throughput over \texttt{200,000} records (\texttt{20} paired trials, \texttt{0} diffs): \texttt{SF1} slice aliasing (\textbf{2,322.9~M/s}), \texttt{SF3} partial borrows (\textbf{2,270.2~M/s}), \texttt{SF4} x86-64 ABI (\textbf{2,055.5~M/s}), and \texttt{SF1} ABI layouts (\textbf{1,263.4~M/s}). \textbf{c}, Paired median speedup ($\times$, \texttt{5,000} cluster-bootstrap resamples) over the pure-Python oracle: \texttt{SF3} partial borrows (\textbf{249.7$\times$}, \textbf{11.64$\times$} vs.\ scalar), \texttt{SF4} x86-64 ABI (\textbf{228.7$\times$}), \texttt{SF1} slice aliasing (\textbf{200.3$\times$}), and \texttt{SF1} ABI layouts (\textbf{122.5$\times$}).}
+  \label{fig:sf_hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Four Coupled Hazards at the FFI Boundary}
+\label{sec:intro}
+% ============================================================================
+
+Modern high-performance software stacks routinely couple Python orchestration, safe Rust business logic, C/C++ shared libraries, and hand-tuned x86-64 SIMD routines across Foreign Function Interface (FFI) boundaries. While Rust's type checker establishes strong memory safety inside safe code \cite{jung2018rustbelt,jung2020stacked} and Python's \texttt{ctypes} module enables rapid native binding, every \texttt{extern "C"} declaration and \texttt{unsafe} block silently discharges four machine-level obligations that compilers neither cross-check across languages nor certify symbolically:
+
+\begin{enumerate}
+  \item \textbf{C-ABI layout drift, invalid niches, and aliasing/wrapping slices (\texttt{BUG1a}/\texttt{BUG1b}):} Omitting \texttt{\#pragma pack} or \texttt{\#[repr(C, packed)]} parity shifts field offsets silently (e.g., \texttt{9~B} packed vs.\ \texttt{16~B} natural for \texttt{\{u8, u64\}}, \texttt{BUG1a}). Across the boundary, materializing a non-boolean byte such as \texttt{0x40} into a Rust \texttt{bool} triggers immediate undefined behavior (UB), as do overlapping mutable slices (e.g., \texttt{[0x1000, 0x1010)} and \texttt{[0x1008, 0x1018)} colliding at \texttt{0x1008}) or 64-bit unsigned address wraparound (\texttt{0xFFFFFFFFFFFFFFF8 + 16}, \texttt{BUG1b}).
+  \item \textbf{C-to-Rust LLVM-IR translation divergence (\texttt{BUG2a}/\texttt{BUG2b}):} Transpiling C idioms to Rust or checking LLVM-IR lowering requires bit-exact behavioral refinement $\mathrm{Beh}_R \subseteq \mathrm{Beh}_C$ \cite{lopes2021alive2}. Confusing 32-to-64-bit \texttt{SignExt} with \texttt{ZeroExt} flips bit-31 values such as \texttt{0x80000000} (\texttt{BUG2a}), while unguarded signed \texttt{add nsw} silently overflows at \texttt{INT32\_MAX + 1} (\texttt{BUG2b}).
+  \item \textbf{Coarse borrow conflicts and callee view escapes (\texttt{BUG3a}/\texttt{BUG3b}):} Disjoint field-level borrows modeled by Rust view types \cite{matsakis2021viewtypes} permit concurrent mutation of orthogonal struct fields only when mutable and shared bitmasks remain disjoint (\texttt{BUG3a}: \texttt{0x0003} vs.\ \texttt{0x0006} colliding on field~1) and callee bodies never escape their declared field mask (\texttt{BUG3b}: accessing \texttt{0xFFFF} under declared view \texttt{0x8000} while a sibling holds \texttt{0x7FFF}).
+  \item \textbf{x86-64 flag hazards and Win64/SysV ABI clobbers (\texttt{BUG4a}/\texttt{BUG4b}):} Peephole rewrites such as replacing \texttt{add rax, 1} with \texttt{inc rax} preserve registers yet diverge on the carry flag \texttt{RFLAGS.CF} because \texttt{inc} leaves \texttt{CF} unchanged (\texttt{BUG4a}) \cite{intel2024sdm,armstrong2019sail}. Likewise, invoking a System~V AMD64 kernel under the Microsoft x64 calling convention clobbers \texttt{RSI}/\texttt{RDI} (mask \texttt{0x00C0}), which are scratch in SysV (\texttt{0xF038}) but callee-saved in Win64 (\texttt{0xF0F8}, \texttt{BUG4b}), and misaligned 8-byte stack pointers (\texttt{RSP \& 0xF != 0}) violate both ABIs \cite{sysv2024abi,msft2024x64}.
+\end{enumerate}
+
+\textbf{SafeFFICert} (\texttt{v1.0.0}) unifies all four domains inside a single strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture (Fig.~\ref{fig:sf_hero} and Fig.~\ref{fig:sf_arch}):
+\begin{itemize}
+  \item \textbf{Six-Module Pure-\texttt{Init} Lean~4.37.0 Proof Tower \& Separated Z3 Suite:} \texttt{78} audited theorems across \texttt{SF1}--\texttt{SF4} (\texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{native\_decide}, \texttt{33} \texttt{Challenge.lean} \texttt{\#guard\_msgs} pins, \texttt{10/10} failing kernel negative controls) paired with \texttt{24/24} separated \texttt{QF\_LIA}/\texttt{QF\_BV} Z3~5.5.0 checks (\texttt{bv2int\_used = false}, \texttt{0} unknowns, mandatory \texttt{SAT} anti-vacuity before \texttt{UNSAT}; \hyperref[sec:theory]{Formal Theory}).
+  \item \textbf{Zero-Dependency Zero-FMA C++20/\texttt{AVX-512F} Core \& 3-Way Parity:} A portable C++20 shared library (\texttt{SfcX86Instr = 24~B}, \texttt{SfcX86State = 136~B}, ABI~v1) achieving up to \texttt{2,322.9~M~rec/s} (\texttt{11.64$\times$} \texttt{AVX-512F}/scalar, \texttt{249.68$\times$} vs.\ Python on \texttt{SF3}), locked to \texttt{35/35} Lean-emitted golden vectors with \texttt{0} mismatches (\hyperref[sec:systems]{Native Engine \& 3-Way Parity}).
+  \item \textbf{Read-Only Fleet Audits \& Fail-Closed Red-Team Defense:} Matches \texttt{24/24} Cohort~A suites (\texttt{100\%} recall), audits \texttt{13/13} Constellation C/\texttt{ctypes} bridges (\texttt{17} structs, \texttt{169} functions, \texttt{0} drift) plus \texttt{21} Rust source files read-only, and blocks \texttt{12/12} adversarial exploits fail-closed (\hyperref[sec:eval]{Empirical Evaluation}).
+\end{itemize}
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, line width=0.8pt]
+  \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, text width=2.85cm, align=center, inner sep=5.5pt] (inp) at (0, 0)
+    {\sffamily\footnotesize\bfseries FFI Spec \& Headers\\[-1pt]\scriptsize C \texttt{.h} / \texttt{ctypes} / Rust\\[-1pt]\scriptsize x86-64 Blocks \& Views};
+
+  \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, text width=3.65cm, align=center, inner sep=5.5pt] (sf12) at (4.20, 0)
+    {\sffamily\footnotesize\bfseries SF1--SF2 Layout \& R2C2\\[-1pt]\scriptsize \texttt{alignUp}, Niche, Slice (\texttt{SF1})\\[-1pt]\scriptsize \texttt{BitVec} \texttt{nsw}/\texttt{nuw}/\texttt{sdiv} (\texttt{SF2})\\[-1pt]\scriptsize Pure \texttt{QF\_LIA}/\texttt{QF\_BV} Z3};
+
+  \node[draw=GRGreen, fill=white, rounded corners=3pt, text width=4.05cm, align=center, inner sep=6pt] (sf34) at (9.00, 0)
+    {\sffamily\footnotesize\bfseries SF3--SF4 Borrows \& x86 ABI\\[-1pt]\scriptsize 64-b View Masks \& Containment\\[-1pt]\scriptsize Straight-Line ALU + \texttt{RFLAGS}\\[-1pt]\scriptsize Win64 (\texttt{0xF0F8}) / SysV (\texttt{0xF038})};
+
+  \node[draw=AGVioletInk, fill=AGVioletSoft, rounded corners=3pt, text width=3.25cm, align=center, inner sep=5pt] (avx) at (13.65, 0.88)
+    {\sffamily\footnotesize\bfseries\color{AGVioletInk} C++20 / AVX-512F Core\\[-1pt]\scriptsize\color{GRBody} 2,323 M/s SF1 $\cdot$ 11.64$\times$ SF3\\[-1pt]\scriptsize\color{GRBody} 35/35 3-Way Parity (\texttt{0} diffs)};
+
+  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, text width=3.25cm, align=center, inner sep=5pt] (ch1) at (13.65, -0.88)
+    {\sffamily\footnotesize\bfseries\color{GRGreen} Channel-1 Read-Only Audit\\[-1pt]\scriptsize\color{GRBody} 13/13 Repos $\cdot$ 17 St / 169 Fn\\[-1pt]\scriptsize\color{GRBody} 21 \texttt{.rs} Files (\texttt{124} \texttt{unsafe})};
+
+  \node[draw=GRBlue, fill=GRMist, rounded corners=3pt, text width=5.95cm, align=center, inner sep=5pt] (lean) at (4.85, -2.35)
+    {\sffamily\footnotesize\bfseries Pure-\texttt{Init} Lean 4.37.0 Proof Tower\\[-1pt]\scriptsize 78 Thms $\cdot$ 33 Challenge Pins $\cdot$ 10/10 Neg.\ \texttt{rc=1}\\[-1pt]\scriptsize 24/24 Z3 (\texttt{bv2int=false}) $\cdot$ 0 Mathlib $\cdot$ 0 \texttt{sorryAx}};
+
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, text width=4.45cm, align=center, inner sep=5pt] (rt) at (11.20, -2.35)
+    {\sffamily\footnotesize\bfseries\color{AGGoldInk} Fail-Closed Shim \& CLI Gate\\[-1pt]\scriptsize\color{GRBody} 12/12 Red-Team Blocked (\texttt{ATK-01}--\texttt{ATK-12})\\[-1pt]\scriptsize\color{GRBody} \texttt{safefficert} CLI $\cdot$ 28/28 \texttt{pytest}};
+
+  \draw[->, color=GRInk] (inp.east) -- (sf12.west);
+  \draw[->, color=GRInk] (sf12.east) -- (sf34.west);
+  \draw[->, color=AGVioletInk] (sf34.east) -- (11.48, 0) -- (11.48, 0.88) -- (avx.west);
+  \draw[->, color=GRGreen] (sf34.east) -- (11.48, 0) -- (11.48, -0.88) -- (ch1.west);
+  \draw[->, dashed, color=GRBlue] (lean.north -| sf12.south) -- (sf12.south);
+  \draw[->, dashed, color=GRBlue] (lean.north -| 6.40,0) -- (6.40, -1.35) -- (8.00, -1.35) -- (sf34.south -| 8.00,0);
+  \draw[<->, dashed, color=AGGoldInk] (rt.north) -- (11.20, -1.35) -- (9.90, -1.35) -- (sf34.south -| 9.90,0);
+\end{tikzpicture}}
+\caption{End-to-end architecture and four-family verification protocol of \textbf{SafeFFICert} (\texttt{v1.0.0}, strictly \texttt{0~B} GPU). FFI headers, \texttt{ctypes} mirrors, Rust view annotations, and straight-line x86-64 blocks pass through \texttt{SF1}--\texttt{SF2} layout/niche/slice and R2C2 refinement checks and \texttt{SF3}--\texttt{SF4} partial-borrow and Win64/SysV ABI checkers, backed by a 6-module Pure-\texttt{Init} Lean~4.37.0 proof tower, separated \texttt{QF\_LIA}/\texttt{QF\_BV} Z3~5.5.0 verifier, branchless C++20/\texttt{AVX-512F} batch engine with 3-way golden parity, read-only Channel-1 repo auditor, and fail-closed red-team gate.}
+\label{fig:sf_arch}
+\end{figure*}
+
+% ============================================================================
+\section{Formal Theory: Six-Module Pure-Init Lean 4.37.0 Proof Tower}
+\label{sec:theory}
+% ============================================================================
+
+SafeFFICert's six Pure-\texttt{Init} Lean~4.37.0 modules \cite{demoura2021lean4} compile under \texttt{-D warningAsError=true} and \texttt{-D warn.sorry=true} with zero Mathlib imports, zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{Lean.\allowbreak ofReduceBool}, zero \texttt{Lean.\allowbreak trustCompiler}, zero \texttt{bv\_decide}, and zero \texttt{grind}. All \texttt{78} positive theorems are audited by \texttt{lean/\allowbreak VerifyAxioms.lean} (axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with \texttt{0}~\texttt{Classical.choice} across the entire constructive \texttt{SF1} layout/niche/slice, refinement-chain, and lifetime core), \texttt{33} headline theorems carry exact \texttt{\#guard\_msgs} axiom pins alongside \texttt{11} \texttt{rfl} definitional unfolding checks in \texttt{lean/\allowbreak Challenge.lean}, \texttt{10/10} negative controls fail kernel elaboration (\texttt{lean/\allowbreak neg/\allowbreak neg\_01..\allowbreak neg\_10.lean}, \texttt{rc=1}), and \texttt{24/24} separated \texttt{QF\_LIA}/\texttt{QF\_BV} Z3~5.5.0 checks \cite{demoura2008z3} verify decidable fragments with \texttt{bv2int\_used = false} (Table~\ref{tab:sf_lean}).
+
+\subsection{SF1: C-ABI Layout Bijection, Bool Niche \& 64-Bit Slice Disjointness}
+
+Modules~1--2 (\texttt{ABICoreIR.lean}, \texttt{7} theorems; \texttt{Wrapper\allowbreak Soundness.lean}, \texttt{22} theorems, \texttt{0}~\texttt{Classical.\allowbreak choice}) define primitive and struct ABI layouts via constructive alignment rounding $\mathrm{alignUp}(o, a) = \lfloor(o + a - 1) / a\rfloor \cdot a$ for $a > 0$, boolean niches, and 64-bit unsigned memory slices:
+
+\begin{theorem}[{C-ABI Layout Bijection, Niche \& Disjoint Mutable Slices (\texttt{SF1}); Modules~1--2}]
+Let $S_C, S_R$ be field lists over \texttt{ABIType} with positive field alignments, and let $s_1 = (b_1, \ell_1)$, $s_2 = (b_2, \ell_2)$ be 64-bit slices over \texttt{BitVec 64}.
+\begin{enumerate}
+  \item \emph{Alignment \& Layout Invariants (\texttt{alignUp\_\allowbreak dvd}, \texttt{layoutStruct\_\allowbreak align\_\allowbreak pos}, \texttt{layoutStruct\_\allowbreak align\_\allowbreak dvd\_\allowbreak size}, \texttt{sf1\_\allowbreak layout\_\allowbreak bijection}):} For every $a > 0$, $a \mid \mathrm{alignUp}(o, a)$ and $o \le \mathrm{alignUp}(o, a) < o + a$. Any struct layout has positive total alignment dividing its total size, and field-by-field geometry equivalence between $S_C$ and $S_R$ implies identical total size, alignment, and per-field byte offsets (0 axioms).
+  \item \emph{Boolean Niche \& Slice Soundness (\texttt{sf1\_\allowbreak bool\_\allowbreak niche\_\allowbreak iff}, \texttt{sf1\_\allowbreak slice64\_\allowbreak nowrap\_\allowbreak iff\_\allowbreak bv}, \texttt{sf1\_\allowbreak slice64\_\allowbreak disjoint\_\allowbreak no\_\allowbreak shared\_\allowbreak addr}, \texttt{sf1\_\allowbreak wrapper\_\allowbreak contract\_\allowbreak sound}):} A raw byte satisfies the \texttt{bool} niche iff $\mathrm{raw} \in \{0, 1\}$. Unsigned 64-bit no-wrap ($b.\mathrm{toNat} + \ell.\mathrm{toNat} < 2^{64}$) is exact iff $b \le_{\mathrm{u}} b + \ell$ in \texttt{BitVec 64}. Whenever two slices pass the executable no-wrap and disjointness check, no 64-bit address $p$ belongs to both $[b_1, b_1 + \ell_1)$ and $[b_2, b_2 + \ell_2)$ (0 axioms).
+\end{enumerate}
+Zero-axiom refutations reject packed-vs-natural drift (\texttt{bug1a\_\allowbreak packed\_\allowbreak vs\_\allowbreak natural\_\allowbreak refutation}, \texttt{9~B} vs.\ \texttt{16~B}), niche byte \texttt{64} (\texttt{bug1b\_\allowbreak invalid\_\allowbreak bool\_\allowbreak niche\_\allowbreak refutation}), overlapping slices at \texttt{0x1008} (\texttt{bug1b\_\allowbreak overlapping\_\allowbreak mut\_\allowbreak slices\_\allowbreak refutation}), and 64-bit wraparound \texttt{0xFFFFFFFFFFFFFFF8 + 16} (\texttt{bug1b\_\allowbreak u64\_\allowbreak wraparound\_\allowbreak refutation}).
+\end{theorem}
+
+\begin{proof}[Proof sketch (\texttt{SF1})]
+Induction over field lists in \texttt{layoutFieldsAux\_\allowbreak geometry\_\allowbreak eq} threads running offset and max-alignment equality through \texttt{alignUp}, concluding identical final size and alignment without classical axioms. For 64-bit slices, modular addition $(b + \ell).\mathrm{toNat} = (b.\mathrm{toNat} + \ell.\mathrm{toNat}) \bmod 2^{64}$ satisfies $b.\mathrm{toNat} \le (b + \ell).\mathrm{toNat}$ iff no wrap modulo $2^{64}$ occurs; under non-wrapping endpoints, $e_1 \le b_2 \lor e_2 \le b_1$ contradicts any shared address $p$ satisfying $b_1 \le p < e_1 \land b_2 \le p < e_2$.
+\end{proof}
+
+\subsection{SF2: Pure-BitVec R2C2 LLVM-IR Refinement}
+
+Module~3 (\texttt{R2C2Refinement.lean}, \texttt{13} theorems) mechanizes 32-to-64-bit LLVM-IR abstract-value refinement without non-linear integer conversion:
+
+\begin{theorem}[{R2C2 \texttt{BitVec 32/64} Refinement \& Guarded Arithmetic (\texttt{SF2}); Module~3}]
+For all $a, b : \texttt{BitVec 32}$ and shift $k : \texttt{BitVec 32}$:
+\begin{enumerate}
+  \item \emph{Extension Equivalence (\texttt{sf2\_\allowbreak sext\_\allowbreak toInt}, \texttt{sf2\_\allowbreak zext\_\allowbreak toNat}, \texttt{sf2\_\allowbreak sext\_\allowbreak eq\_\allowbreak zext\_\allowbreak iff\_\allowbreak msb\_\allowbreak false}):} $\mathrm{SignExt}_{64}(a) = \mathrm{ZeroExt}_{64}(a)$ iff $\mathrm{msb}(a) = \mathrm{false}$.
+  \item \emph{Guarded \texttt{nsw}/\texttt{nuw}/\texttt{shl}/\texttt{sdiv} (\texttt{sf2\_\allowbreak guarded\_\allowbreak add\_\allowbreak nsw\_\allowbreak sound}, \texttt{sf2\_\allowbreak guarded\_\allowbreak sub\_\allowbreak nsw\_\allowbreak sound}, \texttt{sf2\_\allowbreak guarded\_\allowbreak uadd\_\allowbreak nuw\_\allowbreak sound}, \texttt{sf2\_\allowbreak guarded\_\allowbreak shl\_\allowbreak sound}, \texttt{sf2\_\allowbreak guarded\_\allowbreak sdiv\_\allowbreak no\_\allowbreak ub}):} Whenever signed sum/difference fits in $[-2^{31}, 2^{31}-1]$, $\mathrm{SignExt}_{64}(a \pm b) = \mathrm{SignExt}_{64}(a) \pm \mathrm{SignExt}_{64}(b)$; whenever $a.\mathrm{toNat} + b.\mathrm{toNat} < 2^{32}$, $\mathrm{ZeroExt}_{64}(a + b) = \mathrm{ZeroExt}_{64}(a) + \mathrm{ZeroExt}_{64}(b)$; $k <_{\mathrm{u}} 32$ guards shift UB; and $b \ne 0 \land \neg(a = \texttt{INT32\_MIN} \land b = -1)$ excludes signed division UB.
+  \item \emph{Transitivity \& Refutations (\texttt{sf2\_\allowbreak behRefines\_\allowbreak refl}, \texttt{sf2\_\allowbreak behRefines\_\allowbreak trans}, \texttt{sf2\_\allowbreak absValRefines\_\allowbreak trans}):} Behavioral refinement $\mathrm{Beh}_R \subseteq \mathrm{Beh}_C$ is reflexive and transitive (0 axioms), while \texttt{bug2a\_\allowbreak signed\_\allowbreak unsigned\_\allowbreak cast\_\allowbreak refutation} (\texttt{0x80000000}) and \texttt{bug2b\_\allowbreak unguarded\_\allowbreak nsw\_\allowbreak overflow\_\allowbreak refutation} (\texttt{0x7FFFFFFF + 1} and \texttt{2147483647 + 1608515583}) refute unguarded lowering.
+\end{enumerate}
+\end{theorem}
+
+\subsection{SF3: 64-Bit View-Typed Partial Borrows \& Lifetime Outlives}
+
+Module~4 (\texttt{PartialBorrows.lean}, \texttt{14} theorems) models partial struct borrows as pairs $(m, V) \in \{\texttt{shared}, \texttt{mut}\} \times \texttt{BitVec 64}$, where bit $i$ indicates access to struct field $i$:
+
+\begin{theorem}[{Partial-Borrow Disjointness, View Containment \& Outlives (\texttt{SF3}); Module~4}]
+For any borrows $b_1 = (m_1, V_1)$, $b_2 = (m_2, V_2)$ and callee field-access mask $A : \texttt{BitVec 64}$:
+\begin{enumerate}
+  \item \emph{Compatibility \& Mutual Exclusion (\texttt{sf3\_\allowbreak borrowsCompatibleBool\_\allowbreak iff}, \texttt{sf3\_\allowbreak borrowsCompatible\_\allowbreak symm}, \texttt{sf3\_\allowbreak shared\_\allowbreak borrows\_\allowbreak always\_\allowbreak compatible}, \texttt{sf3\_\allowbreak mut\_\allowbreak disjoint\_\allowbreak no\_\allowbreak shared\_\allowbreak field}):} Two borrows are compatible iff both are \texttt{shared} or $V_1 \land V_2 = 0$; when either is \texttt{mut} and $V_1 \land V_2 = 0$, no field index $i < 64$ has bit $i$ set in both views.
+  \item \emph{Callee View Containment (\texttt{sf3\_\allowbreak viewSubset\_\allowbreak refl}, \texttt{sf3\_\allowbreak viewSubset\_\allowbreak trans}, \texttt{sf3\_\allowbreak viewSubset\_\allowbreak preserves\_\allowbreak disjoint}, \texttt{sf3\_\allowbreak callee\_\allowbreak view\_\allowbreak containment\_\allowbreak sound}):} Writing $A \subseteq V_{\mathrm{decl}} \iff (A \land \neg V_{\mathrm{decl}}) = 0$, any callee body satisfying $A \subseteq V_{\mathrm{decl}}$ stays strictly disjoint from every sibling view $V_{\mathrm{sib}}$ disjoint from $V_{\mathrm{decl}}$.
+  \item \emph{Lifetime Outlives \& Refutations (\texttt{sf3\_\allowbreak lifetime\_\allowbreak outlives\_\allowbreak refl}, \texttt{sf3\_\allowbreak lifetime\_\allowbreak outlives\_\allowbreak trans}):} Outlives forms a preorder (0 axioms), while \texttt{bug3a\_\allowbreak overlapping\_\allowbreak mut\_\allowbreak borrow\_\allowbreak refutation} (\texttt{0x0003} vs.\ \texttt{0x0006}) and \texttt{bug3b\_\allowbreak view\_\allowbreak escape\_\allowbreak sibling\_\allowbreak collision\_\allowbreak refutation} ($A=\texttt{0xFFFF}$, $V_{\mathrm{decl}}=\texttt{0x8000}$, $V_{\mathrm{sib}}=\texttt{0x7FFF}$) witness concrete collisions.
+\end{enumerate}
+\end{theorem}
+
+\subsection{SF4: Straight-Line \texttt{sail-x86} Semantics \& Win64/SysV ABI}
+
+Module~5 (\texttt{SailX86ABI.lean}, \texttt{14} theorems) and Module~6 (\texttt{GoldenAndChallenge.lean}, \texttt{8} theorems) formalize a 16-register, 4-flag (\texttt{CF, ZF, SF, OF}) straight-line x86-64 machine inspired by Sail \cite{armstrong2019sail}:
+
+\begin{theorem}[{Branchless Equivalence, Win64$\Rightarrow$SysV Hierarchy \& Stack Alignment (\texttt{SF4}); Modules~5--6}]
+Let $\sigma$ be an x86-64 register-and-flag state and $B$ a straight-line instruction block with written-register bitmask $\mathrm{clobber}(B) : \texttt{BitVec 16}$.
+\begin{enumerate}
+  \item \emph{Branchless ALU \& Flag Laws (\texttt{sf4\_\allowbreak evalX86Block\_\allowbreak append}, \texttt{sf4\_\allowbreak cmp\_\allowbreak cf\_\allowbreak eq\_\allowbreak ult}, \texttt{sf4\_\allowbreak branchless\_\allowbreak umin\_\allowbreak equiv}, \texttt{sf4\_\allowbreak branchless\_\allowbreak umax\_\allowbreak equiv}, \texttt{sf4\_\allowbreak branchless\_\allowbreak select\_\allowbreak equiv}, \texttt{sf4\_\allowbreak xor\_\allowbreak self\_\allowbreak zero\_\allowbreak flags}):} \texttt{CMP a, b} sets $\texttt{CF} \iff a <_{\mathrm{u}} b$, making \texttt{CMP+CMOVB}/\texttt{CMOVA} exact branchless implementations of unsigned $\min$, $\max$, and conditional selection; \texttt{XOR r, r} zeroes $r$, sets \texttt{ZF}, and clears \texttt{CF}/\texttt{OF}.
+  \item \emph{ABI Preservation \& Subsumption (\texttt{sf4\_\allowbreak win64\_\allowbreak safe\_\allowbreak implies\_\allowbreak sysv\_\allowbreak safe}, \texttt{sf4\_\allowbreak block\_\allowbreak preserves\_\allowbreak unwritten\_\allowbreak regs}, \texttt{sf4\_\allowbreak abi\_\allowbreak safe\_\allowbreak preserves\_\allowbreak callee\_\allowbreak saved}, \texttt{sf4\_\allowbreak stack\_\allowbreak align16\_\allowbreak sub\_\allowbreak add}):} Because SysV's callee-saved mask (\texttt{0xF038}: \texttt{RBX, RSP, RBP, R12--R15}) is a strict subset of Win64's mask (\texttt{0xF0F8}: adding \texttt{RSI, RDI}), every Win64-clobber-safe block is automatically SysV-safe and preserves every callee-saved register identically; balanced $16k$-byte \texttt{SUB}/\texttt{ADD RSP} preserves 16-byte stack alignment.
+  \item \emph{Refutations:} \texttt{bug4a\_\allowbreak add\_\allowbreak vs\_\allowbreak inc\_\allowbreak cf\_\allowbreak refutation} distinguishes \texttt{add rax, 1} from \texttt{inc rax} on \texttt{CF}, \texttt{bug4b\_\allowbreak sysv\_\allowbreak on\_\allowbreak win64\_\allowbreak rsi\_\allowbreak rdi\_\allowbreak clobber\_\allowbreak refutation} catches \texttt{0x00C0}, and \texttt{stack\_\allowbreak misaligned\_\allowbreak 8b\_\allowbreak refutation} rejects \texttt{0x00007FFFFFFFE008}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch (\texttt{SF4})]
+Block preservation (\texttt{sf4\_\allowbreak block\_\allowbreak preserves\_\allowbreak unwritten\_\allowbreak regs}) proceeds by structural induction on $B$, showing that any register $r$ whose bit is zero in $\mathrm{clobber}(B)$ is untouched by every instruction step. Combining this with the bitmask disjointness invariant $\mathrm{clobber}(B) \land M_{\mathrm{ABI}} = 0$ establishes callee-saved register invariance across arbitrary straight-line blocks, while \texttt{0xF038 \& (\textasciitilde 0xF0F8) = 0} proves Win64$\Rightarrow$SysV subsumption directly in \texttt{BitVec 16}.
+\end{proof}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Six-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{lean/VerifyAxioms.lean}, \texttt{lean/Challenge.lean}) and pure separated Z3~5.5.0 symbolic suite (\texttt{proofs/symbolic/verify\_safefficert\_z3.py}). Zero Mathlib, zero \texttt{sorryAx}, zero \texttt{native\_decide}, and zero \texttt{BV2Int} are used anywhere.}
+\label{tab:sf_lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\jdheadrow
+\textbf{Lean 4.37.0 Module / Verification Suite} & \textbf{Count} & \textbf{Axiom / Logic Profile} & \textbf{Formalized Laws} & \textbf{Refuted Bugs / Controls} \\
+\midrule
+\texttt{ABICoreIR.lean} & 7 thms & \texttt{0} Choice / \texttt{sorryAx} & \texttt{ABIType} align/size + 5 witnesses (\texttt{40~B}, \texttt{32~B}) & Non-vacuous inhabitation \\
+\texttt{WrapperSoundness.lean} & 22 thms & \texttt{0} Choice ($\subseteq \{\texttt{propext}\}$) & \texttt{SF1} \texttt{alignUp}, bijection, \texttt{bool} niche, 64-b slices & \texttt{BUG1a} (9 vs.\ 16B), \texttt{BUG1b} (niche/overlap/wrap) \\
+\texttt{R2C2Refinement.lean} & 13 thms & \texttt{0} \texttt{sorryAx} (chain: \texttt{0} ax.) & \texttt{SF2} \texttt{SignExt}/\texttt{ZeroExt}, \texttt{nsw}/\texttt{nuw}/\texttt{shl}/\texttt{sdiv} & \texttt{BUG2a} (\texttt{0x80000000}), \texttt{BUG2b} (\texttt{INT32\_MAX+1}) \\
+\texttt{PartialBorrows.lean} & 14 thms & \texttt{0} \texttt{sorryAx} (outlives: \texttt{0} ax.) & \texttt{SF3} 64-b view masks, containment, outlives & \texttt{BUG3a} (\texttt{0x3}\&\texttt{0x6}), \texttt{BUG3b} (\texttt{0xFFFF}/\texttt{0x8000}) \\
+\texttt{SailX86ABI.lean} & 14 thms & \texttt{0} \texttt{sorryAx} & \texttt{SF4} ALU+\texttt{RFLAGS}, \texttt{umin}/\texttt{umax}, Win64$\Rightarrow$SysV & \texttt{BUG4a} (\texttt{add}/\texttt{inc} \texttt{CF}), \texttt{BUG4b} (\texttt{0xC0}), \texttt{RSP} \\
+\texttt{GoldenAndChallenge.lean} & 8 thms & \texttt{0} \texttt{sorryAx} & Golden receipts (\texttt{96~B}/\texttt{32~B}), \texttt{SF1}--\texttt{SF4} proofs & Emits \texttt{35} canonical golden vectors \\
+\midrule
+\texttt{Challenge.lean} + \texttt{neg/neg\_01..10} & 33 + 10 & \texttt{\#guard\_msgs} / \texttt{rc=1} (10/10) & 33 pinned headlines + 11 \texttt{rfl} + 10 kernel disproofs & 0 false accepts on broken claims \\
+\texttt{verify\_safefficert\_z3.py} & 24 checks & 5 \texttt{QF\_LIA} + 19 \texttt{QF\_BV} & \texttt{bv2int=false}, \texttt{unknown=0}, \texttt{SAT} before \texttt{UNSAT} & \texttt{24/24} PASS in \texttt{342.06~ms} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Native Engine, Portable C++20 Fallback \& 3-Way Parity}
+\label{sec:systems}
+% ============================================================================
+
+SafeFFICert's zero-dependency, zero-FMA native verification core (\texttt{csrc/\allowbreak safefficert\_\allowbreak avx512.\{h,cpp\}}, \texttt{829} LOC, ABI~v1) exports \texttt{15} C-ABI entrypoints with compile-time layout assertions \texttt{static\_assert(\allowbreak sizeof(\allowbreak SfcX86Instr) == 24)} and \texttt{static\_assert(\allowbreak sizeof(\allowbreak SfcX86State) == 136)} mirrored identically in \texttt{src/\allowbreak safefficert/\allowbreak native\_\allowbreak bridge.py}:
+
+\begin{itemize}
+  \item \textbf{Branchless 8-Lane \texttt{AVX-512F} Batch Checkers:} Four vectorized kernels evaluate 8 64-bit records per iteration using 512-bit integer opmasks (\texttt{\_mm512\_\allowbreak cmpeq\_\allowbreak epu64\_\allowbreak mask}, \texttt{\_mm512\_\allowbreak cmple\_\allowbreak epu64\_\allowbreak mask}, \texttt{\_mm512\_\allowbreak andnot\_\allowbreak si512}, \texttt{\_mm512\_\allowbreak mask\_\allowbreak mov\_\allowbreak epi64}) and a constexpr 256-entry \texttt{Mask8Lut} byte-expansion table: \texttt{sfc\_\allowbreak verify\_\allowbreak abi\_\allowbreak layouts\_\allowbreak avx512} (\texttt{SF1a}), \texttt{sfc\_\allowbreak scan\_\allowbreak slice\_\allowbreak overlaps\_\allowbreak avx512} (\texttt{SF1b}), \texttt{sfc\_\allowbreak check\_\allowbreak partial\_\allowbreak borrows\_\allowbreak avx512} (\texttt{SF3}), and \texttt{sfc\_\allowbreak eval\_\allowbreak x86\_\allowbreak blocks\_\allowbreak and\_\allowbreak abi\_\allowbreak avx512} (\texttt{SF4}).
+  \item \textbf{Exact Scalar Reference \& Portable Linux/Windows Builds:} Every vectorized entrypoint carries a non-vectorized \texttt{*\_scalar} counterpart guarded by \texttt{\#if defined(\_\_AVX512F\_\_)} plus runtime CPUID/XCR0 probing (\texttt{sfc\_\allowbreak has\_\allowbreak avx512f}). The exact same translation unit compiles warning-free under Windows MSVC \texttt{/O2 /arch:AVX512 /fp:precise /std:c++20 /W3} (producing \texttt{safefficert\_\allowbreak avx512.dll}) and portable Linux \texttt{g++ -O2 -std=c++20 -ffp-contract=off -Wall -Wextra -shared -fPIC} without \texttt{-mavx512f} (producing \texttt{safefficert\_\allowbreak avx512.so}), plus canonical FIPS~180-4 SHA-256 (\texttt{sfc\_\allowbreak sha256\_\allowbreak canonical}).
+  \item \textbf{3-Way Semantic-Fidelity Guard:} To close specification-to-implementation drift \cite{hansen2026translation}, \texttt{lean/\allowbreak EmitGoldenVectors.lean} emits \textbf{35} canonical test vectors (\texttt{6} \texttt{sf1\_layouts}, \texttt{5} \texttt{sf1\_niches}, \texttt{5} \texttt{sf1\_slices}, \texttt{6} \texttt{sf2\_r2c2}, \texttt{6} \texttt{sf3\_borrows}, \texttt{7} \texttt{sf4\_x86}) into \texttt{artifacts/\allowbreak golden\_\allowbreak vectors.json} (SHA-256 \texttt{d54f003ec77d2aef...\allowbreak 1dc6a11}). Running \texttt{safefficert verify-golden} checks bit-exact agreement across Pure-\texttt{Init} Lean~4.37.0, the Python/Z3 engines, and the compiled C++20 library with \textbf{35/35} exact matches (\texttt{0} mismatches), and randomized 4,099-record differential tests (non-multiple of 8 exercising tail lanes) confirm \texttt{AVX-512F} == scalar == Python identically.
+\end{itemize}
+
+% ============================================================================
+\section{Empirical Evaluation: Cohorts A, B, and C}
+\label{sec:eval}
+% ============================================================================
+
+All experiments ran strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES="-1"}, \texttt{0~B} GPU) on an AMD Ryzen~7 9800X3D workstation and are sealed verbatim in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json}.
+
+\subsection{Cohort A: 24/24 Structured Suites \& 35/35 3-Way Parity}
+
+Cohort~A evaluates \textbf{24/24} structured verification cases evenly split across all four families (\texttt{6} per family: \texttt{13} valid contracts and \texttt{11} injected bugs; Table~\ref{tab:sf_cohort_a}). Every valid contract passes and every injected bug triggers its exact fail-closed exception (\texttt{100.0\%} bug recall, \texttt{0} false accepts, \texttt{0} false rejects), including real Constellation ABI layouts (\texttt{VistaFacetAccum} \texttt{40~B}, \texttt{DgDerivedAtom} \texttt{32~B}), \texttt{BUG1a}/\texttt{BUG1b}, \texttt{BUG2a}/\texttt{BUG2b}, \texttt{BUG3a}/\texttt{BUG3b}, and \texttt{BUG4a}/\texttt{BUG4b}.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~A structured verification suites (\texttt{24/24} matched, \texttt{13/13} valid passed, \texttt{11/11} bugs caught, \texttt{0} false accepts) and 3-way golden parity (\texttt{35/35}, \texttt{0} mismatches) from \texttt{artifacts/phase1\_report.json}.}
+\label{tab:sf_cohort_a}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcll@{}}
+\toprule
+\jdheadrow
+\textbf{Cohort A Verification Group} & \textbf{Matched / Scope} & \textbf{Valid vs.\ Buggy Split} & \textbf{Verified Outcomes \& Concrete Bug Witnesses} \\
+\midrule
+\jdbestrow
+3-Way Golden Parity (\texttt{golden\_vectors.json}) & 35 / 35 (100.0\%) & 6 sections (\texttt{SF1}--\texttt{SF4}) & \texttt{0} mismatches across Lean~4.37.0, Python/Z3, C++20/\texttt{AVX-512F}; \texttt{sizeof} 24/136~B \\
+\texttt{SF1} Layout, Niche \& Slice (\texttt{SF1-01..06}) & 6 / 6 (100.0\%) & 3 valid / 3 buggy & \texttt{40~B}/\texttt{32~B} pass; \texttt{BUG1a} (9 vs.\ 16B), niche \texttt{64}, overlap \texttt{0x1008} rejected \\
+\texttt{SF2} R2C2 Refinement (\texttt{SF2-01..06}) & 6 / 6 (100.0\%) & 4 valid / 2 buggy & Guarded \texttt{add}/\texttt{sub}/\texttt{shl}/\texttt{sdiv} pass; \texttt{BUG2a} (\texttt{0x80000000}), \texttt{BUG2b} (\texttt{2147483647+1}) \\
+\texttt{SF3} Partial Borrows (\texttt{SF3-01..06}) & 6 / 6 (100.0\%) & 3 valid / 3 buggy & Disjoint \texttt{\&mut}, shared overlap pass; \texttt{BUG3a} (field 1), \texttt{BUG3b} (fields \texttt{0..14}) \\
+\texttt{SF4} \texttt{sail-x86} \& ABI (\texttt{SF4-01..06}) & 6 / 6 (100.0\%) & 3 valid / 3 buggy & Branchless \texttt{umin}, \texttt{xor} pass; \texttt{BUG4a} (\texttt{in\_cf=True}), \texttt{BUG4b} (\texttt{0xC0}), \texttt{RSP} 8B \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort B: Read-Only Fleet Audits \& 200k-Record AVX-512F Benchmark}
+
+Cohort~B validates SafeFFICert both on real multi-repository production bridges strictly read-only (\texttt{0} sibling writes) and on large-scale quiescent batch benchmarks (Table~\ref{tab:sf_cohort_b}):
+\begin{itemize}
+  \item \textbf{Channel-1 Read-Only Fleet \& Self-Bridge Audit:} SafeFFICert's C-header/\texttt{ctypes} structural auditor (\texttt{channel1\_\allowbreak audit.py}) verifies SafeFFICert's own bridge (\texttt{safefficert\_\allowbreak avx512.h} $\leftrightarrow$ \texttt{native\_\allowbreak bridge.py}: \texttt{2} structs, \texttt{15} functions, \texttt{2} \texttt{static\_assert}s, \texttt{0} mismatches) and \textbf{13/13} settled Constellation frontier repositories (\texttt{vistacert}, \texttt{sqlcert}, \texttt{datalog-guard}, \texttt{simdcert}, \texttt{chopcert}, \texttt{weakmemcert}, \texttt{typeconfguard}, \texttt{eqabscert}, \texttt{tokencert}, \texttt{probcert}, \texttt{costcert}, \texttt{certflow}, and \texttt{einsumcert}) totaling \textbf{17 structs} and \textbf{169 C-ABI functions} with \textbf{0 mismatches} and zero writes outside the repository.
+  \item \textbf{Read-Only Rust \texttt{unsafe} Inventory:} Scanning a real Windows Win32 Rust crate (\texttt{KeyMend}, \texttt{21} \texttt{.rs} files, \texttt{read\_only\_verified = true}) catalogs \textbf{124} \texttt{unsafe} lines (\texttt{104} \texttt{unsafe} blocks, \texttt{14} \texttt{unsafe fn}, \texttt{6} \texttt{unsafe extern}, \texttt{0} \texttt{unsafe impl}, \texttt{81} Win32/FFI imports, \texttt{0} \texttt{// SAFETY:} annotations; peak \texttt{49} lines / \texttt{44} blocks in \texttt{src/win/settings\_ui.rs}), demonstrating zero-mutation static FFI surface triage.
+  \item \textbf{Quiescent Ryzen~7 9800X3D Benchmark (\texttt{200,000} Records):} Across \texttt{20} interleaved paired trials with \texttt{5,000} paired cluster-bootstrap resamples and \texttt{0} differential mismatches against scalar and Python, branchless \texttt{AVX-512F} reaches \textbf{2,322.88~M~rec/s} on \texttt{SF1} slice overlaps (\textbf{2.29$\times$} vs.\ scalar, \textbf{200.31$\times$} vs.\ Python), \textbf{2,270.15~M~rec/s} on \texttt{SF3} partial borrows (\textbf{11.64$\times$} vs.\ scalar, \textbf{249.68$\times$} vs.\ Python), \textbf{2,055.50~M~rec/s} on \texttt{SF4} x86-64 ABI checks (\textbf{2.16$\times$} vs.\ scalar, \textbf{228.71$\times$} vs.\ Python), and \textbf{1,263.42~M~rec/s} on \texttt{SF1} ABI layouts (\textbf{1.74$\times$} vs.\ scalar, \textbf{122.48$\times$} vs.\ Python). The steep \textbf{11.64$\times$} scalar gap on \texttt{SF3} arises because branchless opmask bitwise evaluation removes branch mispredictions and byte-flag control dependencies present in the non-vectorized scalar loop.
+\end{itemize}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~B read-only Channel-1 audits (\texttt{0} sibling writes) and quiescent Ryzen~7 9800X3D \texttt{200,000}-record paired benchmarks (\texttt{20} trials, \texttt{5,000} cluster-bootstrap resamples, \texttt{0} differential mismatches; \texttt{artifacts/phase1\_report.json}).}
+\label{tab:sf_cohort_b}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\jdheadrow
+\textbf{Cohort B Audit / Kernel (\texttt{n = 200,000})} & \textbf{AVX-512 Median} & \textbf{Throughput} & \textbf{Scalar Median} & \textbf{AVX-512 / Scalar (95\% CI)} & \textbf{vs.\ Python (95\% CI)} & \textbf{Parity / Findings} \\
+\midrule
+\jdbestrow
+Constellation Channel-1 (13 repos + self) & \multicolumn{2}{c}{\textbf{13/13 repos} + self PASS} & \multicolumn{2}{c}{\textbf{17 + 2} structs, \textbf{169 + 15} FFI fns} & \texttt{0} mismatches & \texttt{zero\_sibling\_writes = true} \\
+KeyMend Rust Crate Read-Only Scan & \multicolumn{2}{c}{\textbf{21} \texttt{.rs} files scanned} & \multicolumn{2}{c}{\textbf{124} \texttt{unsafe} lines (\texttt{104} blk / \texttt{14} fn / \texttt{6} ext)} & \texttt{81} Win32 FFI & \texttt{0} \texttt{// SAFETY:} / \texttt{0} writes \\
+\midrule
+\texttt{sf1\_abi\_layouts} & \textbf{0.1583~ms} & 1,263.42~M/s & 0.2135~ms & \textbf{1.74$\times$} \texttt{[1.31, 1.77]} & \textbf{122.48$\times$} \texttt{[107.8, 129.7]} & \texttt{0} diffs (Py \texttt{17.34~ms}) \\
+\jdbestrow
+\texttt{sf1\_slice\_overlaps} & \textbf{0.0861~ms} & \textbf{2,322.88~M/s} & 0.1801~ms & \textbf{2.29$\times$} \texttt{[2.04, 2.44]} & \textbf{200.31$\times$} \texttt{[145.9, 210.1]} & \texttt{0} diffs (Py \texttt{16.18~ms}) \\
+\jdbestrow
+\texttt{sf3\_partial\_borrows} & \textbf{0.0881~ms} & 2,270.15~M/s & 0.9548~ms & \textbf{11.64$\times$} \texttt{[9.83, 14.49]} & \textbf{249.68$\times$} \texttt{[224.3, 335.6]} & \texttt{0} diffs (Py \texttt{21.92~ms}) \\
+\texttt{sf4\_x86\_blocks\_and\_abi} & \textbf{0.0973~ms} & 2,055.50~M/s & 0.2122~ms & \textbf{2.16$\times$} \texttt{[1.77, 2.29]} & \textbf{228.71$\times$} \texttt{[165.6, 250.2]} & \texttt{0} diffs (Py \texttt{23.24~ms}) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort C: 12/12 Adversarial Red-Team Matrix}
+
+Cohort~C challenges SafeFFICert's drop-in Python shim (\texttt{guard\_\allowbreak ffi\_\allowbreak contract}, \texttt{guard\_\allowbreak r2c2\_\allowbreak obligations}, \texttt{guard\_\allowbreak partial\_\allowbreak borrows}, \texttt{guard\_\allowbreak x86\_\allowbreak abi}) and verification CLI (\texttt{safefficert}) with \texttt{12} adversarial exploits spanning all four law families plus four meta fail-closed integrity gates (Table~\ref{tab:sf_redteam}). All \textbf{12/12} attacks fail closed with typed domain exceptions and exact witness diagnostics, including \texttt{ATK-12}'s simultaneous enforcement of non-positive Z3 timeout refusal, contradictory hypothesis (\texttt{SAT(H)}) anti-vacuity rejection, unknown assumption-key rejection, and 1-bit \texttt{golden\_\allowbreak vectors.json} SHA-256 tamper detection.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.06}
+\caption{Cohort~C adversarial red-team matrix (\texttt{12/12} blocked fail-closed; \texttt{artifacts/phase1\_report.json}).}
+\label{tab:sf_redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lclll@{}}
+\toprule
+\jdheadrow
+\textbf{Attack} & \textbf{Law / Bug} & \textbf{Adversarial Input / Forgery Attempt} & \textbf{Fail-Closed Exception} & \textbf{Verified Diagnostic / Witness} \\
+\midrule
+\texttt{ATK-01} & \texttt{BUG1a} & Packed C struct (\texttt{9~B}) vs.\ natural target (\texttt{16~B}) & \texttt{LayoutMismatchError} & Field[1] off \texttt{1} vs.\ \texttt{8}; sizeof \texttt{9} vs.\ \texttt{16} \\
+\texttt{ATK-02} & \texttt{BUG1b} & Invalid \texttt{bool} niche byte \texttt{0x40} (\texttt{64}) across FFI & \texttt{NicheViolationError} & Raw value \texttt{64} violates \texttt{bool} niche domain \\
+\texttt{ATK-03} & \texttt{BUG1b} & Overlapping mutable slices \texttt{[0x1000,0x1010)} \& \texttt{[0x1008,0x1018)} & \texttt{SliceAliasingError} & Mutable slices collide at \texttt{0x1008} \\
+\texttt{ATK-04} & \texttt{SF1} & Signed vs.\ unsigned signature mismatch (\texttt{i32} vs.\ \texttt{u32}) & \texttt{LayoutMismatchError} & \texttt{arg[0]} C=\texttt{i32(signed)} vs.\ target=\texttt{u32} \\
+\texttt{ATK-05} & \texttt{SF1} & 64-bit unsigned slice wraparound (\texttt{0xFFFFFFFFFFFFFFF8 + 16}) & \texttt{SliceAliasingError} & Slice~1 wraps 64-bit address space \\
+\texttt{ATK-06} & \texttt{BUG2a} & R2C2 \texttt{SignExt} vs.\ \texttt{ZeroExt} bit-31 flip & \texttt{R2C2RefinementError} & Counterexample \texttt{a = 2147483648} (\texttt{0x80000000}) \\
+\texttt{ATK-07} & \texttt{BUG2b} & Unguarded \texttt{i32} \texttt{add nsw} overflow & \texttt{R2C2RefinementError} & Counterexample \texttt{a = 2147483647, b = 1} \\
+\texttt{ATK-08} & \texttt{BUG3a} & Overlapping \texttt{\&mut} (\texttt{0x3}) + \texttt{\&} (\texttt{0x6}) partial borrows & \texttt{PartialBorrowError} & Overlapping mut/shared on fields \texttt{[1]} \\
+\texttt{ATK-09} & \texttt{BUG3b} & Callee view escape \texttt{0xFFFF} on declared \texttt{0x8000} & \texttt{PartialBorrowError} & Escape on undeclared fields \texttt{[0..14]} \\
+\texttt{ATK-10} & \texttt{BUG4a} & \texttt{add rax, 1} vs.\ \texttt{inc rax} carry-flag divergence & \texttt{X86ABIViolationError} & Equivalence witness \texttt{in\_cf = True} \\
+\texttt{ATK-11} & \texttt{BUG4b} & SysV-on-Win64 \texttt{RSI}/\texttt{RDI} clobber + 8~B \texttt{RSP} misalign & \texttt{X86ABIViolationError} & Win64 clobber \texttt{0xC0} + \texttt{RSP=0x7fffffffe008} \\
+\texttt{ATK-12} & \texttt{META} & Z3 timeout + vacuous \texttt{SAT(H)} + unknown key + SHA tamper & \texttt{CertificateTamperError} & SHA mismatch vs.\ \texttt{d54f003e...1dc6a11} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Honest Scope Boundaries and Limitations}
+\label{sec:boundaries}
+% ============================================================================
+
+\begin{jdcallout}{Honest Scientific \& Systems Scope Boundaries (\texttt{v1.0.0})}
+\begin{enumerate}
+  \item \textbf{Straight-Line x86-64 Subset vs.\ Full ISA:} Module~5 (\texttt{SF4}) models 16 general-purpose 64-bit registers, 4 arithmetic flags (\texttt{CF, ZF, SF, OF}), 15 straight-line ALU/conditional-move opcodes, Win64/SysV GPR callee-saved masks, and 16-byte \texttt{RSP} alignment. Floating-point/XMM callee-saved registers (\texttt{XMM6}--\texttt{XMM15} on Win64), memory loads/stores, loops, and interrupts lie outside \texttt{v1.0.0}.
+  \item \textbf{64-Field View Bitmasks \& Intraprocedural R2C2 Fragment:} \texttt{SF3} represents view types over up to 64 struct fields per aggregate (bit-exact in a single \texttt{uint64\_t} / \texttt{BitVec 64}), and \texttt{SF2} covers core 32/64-bit integer extension and \texttt{nsw}/\texttt{nuw}/\texttt{shl}/\texttt{sdiv} obligations rather than arbitrary heap-aliasing LLVM-IR transformations.
+  \item \textbf{Static Header/Bridge Auditing vs.\ Compiler-Internal Layout:} Channel-1 auditing parses C headers and Python \texttt{ctypes.Structure} definitions read-only without invoking target-compiler debug info (DWARF/PDB) or Rust \texttt{rustc} MIR/borrowck directly; it complements rather than replaces compiler-integrated verifiers.
+  \item \textbf{Axiom Transparency \& Portable Fallback:} While the constructive \texttt{SF1} layout/niche/slice, refinement-chain, and lifetime core uses \texttt{0}~\texttt{Classical.choice}, standard \texttt{BitVec} bitwise and \texttt{omega} lemmas in Lean~4.37.0 \texttt{Init} depend on $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$. Non-\texttt{AVX-512F} hosts (such as portable Linux CI runners) transparently execute the bit-identical C++20 scalar path.
+\end{enumerate}
+\end{jdcallout}
+
+\newpage
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES="-1"}, \texttt{0~B} GPU); AMD Ryzen~7 9800X3D, MSVC VS~2022 C++20/\texttt{AVX-512F} (\texttt{/O2 /arch:AVX512 /fp:precise}) and portable Linux \texttt{g++ -O2 -std=c++20 -ffp-contract=off}.}
+  \jdreportrow{Formal Proofs}{78 Pure-\texttt{Init} Lean~4.37.0 theorems (6 modules, 0~Mathlib, 0~\texttt{sorryAx}, 0~\texttt{native\_decide}), 33 \texttt{Challenge.lean} \texttt{\#guard\_msgs} pins, 10/10 neg.\ controls (\texttt{rc=1}), 24/24 Z3~5.5.0 checks (\texttt{bv2int=false}).}
+  \jdreportrow{Native Core \& Parity}{2,322.9~M/s \texttt{SF1} slices, 11.64$\times$ \texttt{SF3} \texttt{AVX-512F}/scalar (249.68$\times$ vs.\ Python), 35/35 3-way parity (\texttt{sizeof} 24/136~B, SHA-256 \texttt{d54f003e...1dc6a11}).}
+  \jdreportrow{Empirical Scope}{24/24 Cohort~A suites (100\% recall); 13/13 Constellation Channel-1 repos (17 structs, 169 fns, 0 drift) + KeyMend 21 \texttt{.rs} read-only; 12/12 red-team blocked; 28/28 \texttt{pytest}.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and CLI verification}{All six Lean~4.37.0 modules, axiom audits, \texttt{Challenge.lean} \texttt{\#guard\_msgs} pins, 10/10 negative controls, golden-vector emissions, separated Z3 checks, portable C++20 builds, and tests reproduce strictly on CPU via \texttt{lake -d lean build}, \texttt{lake -d lean env lean -D warningAsError=true -D warn.sorry=true} on \texttt{lean/\allowbreak Challenge.lean} and \texttt{lean/\allowbreak VerifyAxioms.lean}, \texttt{(cd lean \&\& lake env lean --run EmitGoldenVectors.lean)}, \texttt{uv run --no-sync python proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak safefficert\_\allowbreak z3.py}, \texttt{uv run --no-sync safefficert verify-golden}, \texttt{uv run --no-sync pytest -v} (\texttt{28/28} tests), \texttt{ruff check .}, and \texttt{ty check} (\texttt{0} diagnostics).}
+
+\natavail{Code, proof, and data availability}{All source code, six Pure-\texttt{Init} Lean~4.37.0 proof modules, \texttt{Challenge.lean}, \texttt{formalization.yaml}, \texttt{comparator.json}, 10 failing negative controls, separated \texttt{QF\_LIA}/\texttt{QF\_BV} Z3 scripts, C++20/\texttt{AVX-512F} sources, and sealed \texttt{golden\_vectors.json} + \texttt{phase1\_report.json} receipts are archived at \url{https://github.com/inSeas0n/safefficert-frontier}~\cite{endres2026safefficert}. Code is licensed under MIT, formal proofs and golden vectors under CC0-1.0, and this technical monograph under CC-BY-4.0.}
+
+\balance
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}, \url{https://jordanendres.com}). Built with AI engineering and formalization assistance from Gemini~4 Neon~xHigh (Google Antigravity); all 78 Lean~4.37.0 theorems, 33 \texttt{Challenge.lean} axiom pins, 10 failing negative controls, 24 Z3~5.5.0 symbolic checks, C++20/\texttt{AVX-512F} kernels, and 3-way differential parity benchmarks were independently machine-verified by the author on CPU. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{TACAS}, LNCS vol.~4963, Springer, 2008, pp.~337--340.
+
+\bibitem{jung2018rustbelt}
+R.~Jung, J.-H.~Jourdan, R.~Krebbers, and D.~Dreyer, ``RustBelt: Securing the foundations of the Rust programming language,'' \emph{Proc.\ ACM Program.\ Lang.}, vol.~2, no.~POPL, pp.~66:1--66:34, 2018.
+
+\bibitem{jung2020stacked}
+R.~Jung, H.-H.~Dang, J.~Kang, and D.~Dreyer, ``Stacked Borrows: An aliasing model for Rust,'' \emph{Proc.\ ACM Program.\ Lang.}, vol.~4, no.~POPL, pp.~41:1--41:32, 2020.
+
+\bibitem{lopes2021alive2}
+N.~P.~Lopes, J.~Lee, C.-K.~Hur, Z.~Liu, and J.~Regehr, ``Alive2: Bounded translation validation for LLVM,'' in \emph{Proc.\ ACM PLDI}, 2021, pp.~65--79.
+
+\bibitem{armstrong2019sail}
+A.~Armstrong, T.~Bauereiss, B.~Campbell, A.~Reid, K.~E.~Gray, R.~M.~Norton, P.~Mundkur, M.~Wassell, J.~French, C.~Pulte, S.~Flur, I.~Stark, N.~Krishnaswami, and P.~Sewell, ``ISA semantics for ARMv8-a, RISC-V, and CHERI-MIPS,'' \emph{Proc.\ ACM Program.\ Lang.}, vol.~3, no.~POPL, pp.~71:1--71:31, 2019.
+
+\bibitem{matsakis2021viewtypes}
+N.~Matsakis, ``After NLL: Interprocedural conflicts (view types for Rust),'' \emph{Small Cult Following}, Nov.\ 2021.
+
+\bibitem{hansen2026translation}
+A.~Bastounis, F.~Circelli, and A.~C.~Hansen, ``Navier--Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs,'' \emph{arXiv preprint arXiv:2610.08144}, 2026.
+
+\bibitem{sysv2024abi}
+H.~J.~Lu, M.~Matz, M.~Girkar, J.~Hubi{\v{c}}ka, A.~Jaeger, and M.~Mitchell, \emph{System V Application Binary Interface: AMD64 Architecture Processor Supplement}, x86-64 psABI Working Group, 2024.
+
+\bibitem{msft2024x64}
+Microsoft Corporation, \emph{x64 Calling Convention and Register Usage}, Microsoft Learn Documentation, 2024.
+
+\bibitem{intel2024sdm}
+Intel Corporation, \emph{Intel 64 and IA-32 Architectures Software Developer's Manual, Volume 2: Instruction Set Reference}, 2024.
+
+\bibitem{endres2026safefficert}
+J.~D.~Endres, ``SafeFFICert (\texttt{v1.0.0}): Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and \texttt{sail-x86} Win64/SysV ABI Certifier,'' GitHub repository, Dec.\ 2026, \url{https://github.com/inSeas0n/safefficert-frontier}.
+\end{thebibliography}
+}
+
+\end{document}

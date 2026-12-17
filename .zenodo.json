@@ -11,7 +11,7 @@
       "orcid": "0009-0007-1081-324X"
     }
   ],
-  "description": "SafeFFICert v1.0.0: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and sail-x86 Win64/SysV ABI Certifier with a 6-module Pure-Init Lean 4.37.0 tower, separated QF_LIA/QF_BV Z3 verifier, zero-dependency zero-FMA C++20/AVX-512 native engine, and 3-way semantic-fidelity guard. Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "description": "SafeFFICert v1.0.0: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and sail-x86 Win64/SysV ABI Certifier with a 6-module Pure-Init Lean 4.37.0 tower, separated QF_LIA/QF_BV Z3 verifier, zero-dependency zero-FMA C++20/AVX-512 native engine, and 3-way semantic-fidelity guard. Code: MIT; Lean proofs & golden vectors: CC0-1.0; technical monograph: CC-BY-4.0. Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
   "keywords": [
     "FFI verification",
     "Rust unsafe contracts",
