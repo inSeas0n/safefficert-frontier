@@ -4,6 +4,14 @@ type: software
 title: "SafeFFICert: Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and sail-x86 Win64/SysV ABI Certifier"
 version: "1.0.0"
 date-released: "2026-12-17"
+doi: "10.5281/zenodo.25326697"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25326697"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25326696"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - MIT
   - CC0-1.0

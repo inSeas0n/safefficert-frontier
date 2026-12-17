@@ -1,6 +1,7 @@
 # safefficert-frontier (v1.0.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/safefficert-frontier | Showcase: https://jordanendres.com/systems
+# DOI: https://doi.org/10.5281/zenodo.25326697 | Concept DOI: https://doi.org/10.5281/zenodo.25326696
 # Pillar: Pillar III (Formal Verification & Silicon) | Sub-Track: `systems-hardware-verifiers`
 # Licenses: MIT (code), CC0-1.0 (Lean proofs & vectors), CC-BY-4.0 (monograph)
 # Epistemic Tiers: LEAN_KERNEL, Z3_SMT, EXACT_BITVEC, EMPIRICAL_BENCH

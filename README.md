@@ -17,7 +17,7 @@
 **Proof-Carrying Safe Rust/Python FFI Contracts, R2C2 LLVM-IR Refinement, View-Typed Partial Borrows and `sail-x86` Win64/SysV ABI Certifier**
 
 [![CI](https://github.com/inSeas0n/safefficert-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/safefficert-frontier/actions/workflows/ci.yml)
-[![C++20 AVX-512](https://img.shields.io/badge/C%2B%2B20-AVX--512F%20Zero--FMA-orange.svg)](csrc/safefficert_avx512.h)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25326697.svg)](https://doi.org/10.5281/zenodo.25326697)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Proofs & Vectors: CC0-1.0](https://img.shields.io/badge/Proofs%20%26%20Vectors-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-success.svg)](lean/lean-toolchain)
