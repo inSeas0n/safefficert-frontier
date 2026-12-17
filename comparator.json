@@ -53,5 +53,21 @@
     "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
     "lean/lakefile.toml": "04c5c409613aa34b65af7398f7a8f8f810e2be755b0f00eb47cc27544d881a19",
     "lean/lake-manifest.json": "b808e2680a1cfb3756e26de311a056b99a5e44796d16a7d11ff41c8ab77082c9"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 33,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 bv_decide, 0 grind); full NDJSON export of all 33 Challenge.lean theorems replays cleanly across lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo safefficert-frontier --paranoid --palomar-ready --pretty"
   }
 }
